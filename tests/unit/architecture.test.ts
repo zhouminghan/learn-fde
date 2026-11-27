@@ -22,6 +22,16 @@ describe('checkArchitecture', () => {
     expect(violations.some((v) => v.includes('ui-no-direct-db'))).toBe(true)
   })
 
+  it('拒绝 UI 层动态导入 Dexie', () => {
+    const violations = checkArchitecture([
+      {
+        relPath: 'docs/.vitepress/theme/components/Page.vue',
+        source: `<script setup lang="ts">\nconst db = await import('dexie')\n</script>`
+      }
+    ])
+    expect(violations.some((v) => v.includes('ui-no-direct-db'))).toBe(true)
+  })
+
   it('拒绝领域层依赖存储层', () => {
     const violations = checkArchitecture([
       {

@@ -81,6 +81,13 @@ function importSpecifiers(source: string, relPath: string): string[] {
       ts.isStringLiteral(node.moduleSpecifier)
     ) {
       specs.push(node.moduleSpecifier.text)
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments.length === 1 &&
+      ts.isStringLiteral(node.arguments[0])
+    ) {
+      specs.push(node.arguments[0].text)
     }
     ts.forEachChild(node, visit)
   }
