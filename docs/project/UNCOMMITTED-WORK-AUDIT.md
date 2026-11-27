@@ -1,6 +1,6 @@
 # 未提交工作（Pilot / Anthropic 升级）架构审计
 
-> 本文件基于主工作区 `main` 的未提交改动做只读审计，不改动用户文件。待这些内容提交后，下列项进入治理任务池实施。
+> 状态：已实施。Pilot/Anthropic 工作已提交到 `main`（`a1729d7`），架构治理分支已合并（`70de067`），下列 U1-U6 均已闭环并验证。
 
 ## 范围
 
@@ -16,18 +16,18 @@ Pilot 领域模块结构清晰：`engine.ts` 是纯函数、`content/pilot` 是�
 
 | ID | 位置 | 问题 | 建议 |
 | --- | --- | --- | --- |
-| U1 | `PilotPage.vue` `scorePreview` | 重新实现 `computePilotReport` 的维度评分公式 | 从 `pilot/engine.ts` 导出 `dimensionScore(scenario, state, id)`，两处共用 |
-| U2 | `PilotPage.vue` `riskLabel` | 手写 8 项风险标签映射，与 `scenario.riskConsequences` 重复 | 将风险标签作为内容或领域唯一来源，UI 只调用一个 `riskLabel(id)` |
-| U3 | `src/domain/pilot/engine.ts` | 内联 `new Date().toISOString()` | 改用 `nowIso()`（本分支已将其设为唯一时间戳实现） |
-| U4 | `scripts/validate-content.ts` | 课程元数据校验内联在脚本中，另有未使用的 `domainCounts` | 提取 `validateCurriculum` 到领域模块并删除死代码（本分支已对题量覆盖做过同类提取） |
-| U5 | `exam-generator.ts` 与 `validate-content.ts` | `examEligible !== false` 规则分散在组卷与覆盖两处 | 在考试领域统一「可进入考试」谓词，组卷与覆盖共用 |
-| U6 | `src/storage/backup.ts` | `exportedAt` 内联时间戳，表清单重复 | 合并时采用本分支的 `nowIso` + `backupTables` + 版本号单一来源 |
+| U1 | `PilotPage.vue` `scorePreview` | 重新实现 `computePilotReport` 的维度评分公式 | 已实施：导出 `dimensionScore`，两处共用 |
+| U2 | `PilotPage.vue` `riskLabel` | 手写 8 项风险标签映射，与 `scenario.riskConsequences` 重复 | 已实施：`riskLabels` 成为唯一来源，修复报告风险前缀重复 |
+| U3 | `src/domain/pilot/engine.ts` | 内联 `new Date().toISOString()` | 已实施：改用 `nowIso()` |
+| U4 | `scripts/validate-content.ts` | 课程元数据校验内联在脚本中，另有未使用的 `domainCounts` | 已实施：提取 `validateCurriculum` 到领域模块 |
+| U5 | `exam-generator.ts` 与 `validate-content.ts` | `examEligible !== false` 规则分散在组卷与覆盖两处 | 已实施：统一 `isExamEligible` 谓词 |
+| U6 | `src/storage/backup.ts` | `exportedAt` 内联时间戳，表清单重复 | 已实施：`nowIso` + `backupTables` + 版本号单一来源 |
 
 ## 迁移顺序（提交后执行）
 
-1. 先合并本分支已完成的归一（考试谓词、`nowIso`、备份表清单、课程访问器、题量覆盖），逐项对账上述冲突。
-2. 实施 U1、U2 的领域提取，并补 `pilot-engine.test.ts`。
-3. 实施 U3、U6 的时间戳归一。
-4. 实施 U4、U5 的校验/谓词提取。
-5. 运行 `architecture:check`、`typecheck`、`test`、`content:validate`、`docs:build`、`test:e2e`。
+1. ✅ 合并治理分支，逐项对账冲突（`70de067`）。
+2. ✅ 实施 U1、U2 领域提取。
+3. ✅ 实施 U3、U6 时间戳与备份归一。
+4. ✅ 实施 U4、U5 校验与谓词提取。
+5. ✅ 门禁全绿（见 `ARCHITECTURE-GOVERNANCE.md` 验证基线）。
 

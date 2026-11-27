@@ -6,18 +6,14 @@
 
 把代码库收敛为「单一事实来源、唯一标准实现、深模块、高内聚低耦合、变更局部化、删除优先、可执行架构」的工程系统。
 
-- 执行分支：`codex/architecture-governance`（隔离 worktree，基础提交 `755a01b`）。
+- 执行分支：`main`（治理分支 `codex/architecture-governance` 已合并）。
 - 范围：`src/`、`docs/.vitepress/`、`scripts/`、`tests/`。
 - 不可破坏：现有功能、IndexedDB 数据结构与历史备份格式、课程 ID/路由、题目 ID、对外契约。
 - 数据保护：页面层不得直接访问 IndexedDB；判分/组卷/统计/校验等规则必须位于独立模块并有测试。
 
 ### 基线说明
 
-主工作区 `main` 存在未提交的 FDE 体系升级工作（30 天 Pilot、Anthropic 课程融合等），涉及 `backup.ts`、`database.ts`、`content/index.ts`、`types/index.ts`、`exam-generator.ts`、`config.mts`、`validate-content.ts` 及多个页面组件。本分支以 HEAD `755a01b` 为基线，**不包含**这些未提交改动。
-
-早期将与上述未提交文件重叠的目标标记为 `DEFERRED`；随后在隔离分支上完成了 `backup.ts`、`content/index.ts`、`config.mts` 的归一（D3/D5/D9）。这些改动仅落在本分支，与 `main` 未提交工作合并时需人工对账。`database.ts`、`types/index.ts`、`exam-generator.ts`、`validate-content.ts` 等仍保持不动。
-
-未提交工作的只读架构审计与迁移计划见 [UNCOMMITTED-WORK-AUDIT.md](./UNCOMMITTED-WORK-AUDIT.md)。待内容提交后，其中的 U1-U6 进入任务池实施。
+Pilot/Anthropic 工作已提交到 `main`（`a1729d7`），治理分支已合并（`70de067`），冲突按「保留 Pilot 增量 + 采纳治理归一」解决。未提交工作的审计与迁移计划见 [UNCOMMITTED-WORK-AUDIT.md](./UNCOMMITTED-WORK-AUDIT.md)，其中 U1-U6 已全部闭环。
 
 ## 2. 架构地图（HEAD 基线）
 
@@ -26,7 +22,7 @@
 | 层 | 目录 | 权威职责 |
 | --- | --- | --- |
 | 类型与数据契约 | `src/types/` | 所有跨层数据结构、枚举、契约的唯一来源 |
-| 静态内容 | `src/content/` | 课程、蓝图、题库、实验室的内容事实来源 |
+| 静态内容 | `src/content/` | 课程、蓝图、题库、实验室、Pilot 场景的内容事实来源 |
 | 领域逻辑 | `src/domain/` | 组卷、判分、统计、进度、实验执行的纯业务规则 |
 | 数据访问 | `src/storage/` | Dexie 数据库、Repository、设置、备份/导入 |
 | 通用工具 | `src/utils/` | ID 与时间戳等无业务语义的基础设施 |
@@ -135,6 +131,8 @@ src/content ──> src/types
 | `796ef2c` | 删除无调用方的死代码导出 | typecheck 0 + 58 单测通过 + docs:build 0 |
 | `1b72d66` | 架构校验增加循环依赖检测 | `architecture:check` 通过 + 60 单测通过 |
 | `06217fa` | 架构校验覆盖动态导入 | `architecture:check` 通过 + 64 单测通过 |
+| `70de067` | 合并治理分支并解决冲突（U4/U5/U6） | typecheck 0 + 73 单测通过 + build 0 |
+| `5aae7ea` | Pilot 评分、风险标签与时间戳归一（U1/U2/U3） | typecheck 0 + 73 单测通过 + pilot e2e 2 passed |
 
 ## 8. 验收标准映射
 
@@ -152,12 +150,13 @@ src/content ──> src/types
 ### 验证基线（2026-11-28）
 
 ```text
-architecture:check       通过（50 个源文件）
+architecture:check       通过（57 个源文件）
 typecheck                通过
-test                     64 passed（12 个文件）
+test                     73 passed（13 个文件）
 content:validate         通过（326 道已发布题）
 content:check-duplicates 0 对重复
 docs:build               通过
+playwright (pilot)       2 passed
 playwright test          128 passed（chromium + mobile）
 ```
 
