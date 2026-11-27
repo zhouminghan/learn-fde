@@ -52,7 +52,7 @@ export function step(run: LabRunState, caseDef: LabCase): LabRunState {
   }
 
   const completedStepIds = [...run.completedStepIds, current.id]
-  const stepIndex = nextIndex(caseDef, current, run.stepIndex)
+  const stepIndex = resolveNextIndex(caseDef, current, run.stepIndex)
   const finished = stepIndex >= caseDef.steps.length
   return {
     ...run,
@@ -84,7 +84,7 @@ export function decide(run: LabRunState, caseDef: LabCase, decision: 'approved' 
   }
 
   const completedStepIds = [...run.completedStepIds, current.id]
-  const stepIndex = nextIndex(caseDef, current, run.stepIndex)
+  const stepIndex = resolveNextIndex(caseDef, current, run.stepIndex)
   const finished = stepIndex >= caseDef.steps.length
   return {
     ...run,
@@ -102,8 +102,8 @@ export function choose(run: LabRunState, caseDef: LabCase, choiceId: string): La
   const choice = current?.choices?.find((c) => c.id === choiceId)
   if (!choice) return run
 
-  const nextIndex = caseDef.steps.findIndex((s) => s.id === choice.nextStepId)
-  const stepIndex = nextIndex >= 0 ? nextIndex : run.stepIndex + 1
+  const targetIndex = caseDef.steps.findIndex((s) => s.id === choice.nextStepId)
+  const stepIndex = targetIndex >= 0 ? targetIndex : run.stepIndex + 1
   const finished = stepIndex >= caseDef.steps.length
   return {
     ...run,
@@ -151,7 +151,7 @@ export function stepLogs(current: LabStep): string[] {
   return logs
 }
 
-function nextIndex(caseDef: LabCase, current: LabStep, fallback: number) {
+function resolveNextIndex(caseDef: LabCase, current: LabStep, fallback: number) {
   if (current.nextStepId) {
     const target = caseDef.steps.findIndex((s) => s.id === current.nextStepId)
     if (target >= 0) return target
