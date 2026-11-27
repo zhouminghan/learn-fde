@@ -149,3 +149,15 @@ src/content ──> src/types
 | 关键规范有自动化防回归 | Task G7 |
 | 功能/数据/契约得到保留 | 每批 `typecheck` + 单测 + `docs:build` + `content:validate` |
 
+### 验证基线（2026-11-28）
+
+```text
+architecture:check       通过（50 个源文件）
+typecheck                通过
+test                     64 passed（12 个文件）
+content:validate         通过（326 道已发布题）
+content:check-duplicates 0 对重复
+docs:build               通过
+playwright test          128 passed（chromium + mobile）
+```
+
