@@ -4,7 +4,8 @@ import {
   isCoverageSufficient,
   questionCoverage,
   validateBlueprint,
-  validateQuestion
+  validateQuestion,
+  validateQuestionBank
 } from '@/domain/exam/exam-validator'
 
 const base: Question = {
@@ -45,6 +46,13 @@ describe('validateQuestion', () => {
 
   it('答案不在选项中报错', () => {
     expect(validateQuestion({ ...base, answerIds: ['X'] }).join(' ')).toContain('不在选项中')
+  })
+})
+
+describe('validateQuestionBank', () => {
+  it('检测重复题目 id', () => {
+    const errors = validateQuestionBank([{ ...base }, { ...base }])
+    expect(errors.join(' ')).toContain('重复')
   })
 })
 
