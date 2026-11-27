@@ -13,7 +13,9 @@
 
 ### 基线说明
 
-主工作区 `main` 存在未提交的 FDE 体系升级工作（30 天 Pilot、Anthropic 课程融合等），涉及 `backup.ts`、`database.ts`、`content/index.ts`、`types/index.ts`、`exam-generator.ts`、`config.mts`、`validate-content.ts` 及多个页面组件。本分支以 HEAD `755a01b` 为基线，**不包含**这些未提交改动。与上述未提交文件重叠的目标标记为 `DEFERRED`，避免与用户进行中工作冲突；仅重构 HEAD 中干净、无重叠的文件。
+主工作区 `main` 存在未提交的 FDE 体系升级工作（30 天 Pilot、Anthropic 课程融合等），涉及 `backup.ts`、`database.ts`、`content/index.ts`、`types/index.ts`、`exam-generator.ts`、`config.mts`、`validate-content.ts` 及多个页面组件。本分支以 HEAD `755a01b` 为基线，**不包含**这些未提交改动。
+
+早期将与上述未提交文件重叠的目标标记为 `DEFERRED`；随后在隔离分支上完成了 `backup.ts`、`content/index.ts`、`config.mts` 的归一（D3/D5/D9）。这些改动仅落在本分支，与 `main` 未提交工作合并时需人工对账。`database.ts`、`types/index.ts`、`exam-generator.ts`、`validate-content.ts` 等仍保持不动。
 
 ## 2. 架构地图（HEAD 基线）
 
@@ -74,12 +76,12 @@ src/content ──> src/types
 | ID | 位置 | 问题 | 处置 |
 | --- | --- | --- | --- |
 | D1 | `src/domain/exam/exam-scoring.ts` | 答案正确性排序比较与逐题计分各重复两处 | DONE（G2） |
-| D3 | `src/storage/backup.ts` | 7 张表清单在读取/导入/清空三处重复 | DEFERRED（与未提交工作重叠） |
+| D3 | `src/storage/backup.ts` | 7 张表清单在读取/导入/清空三处重复 | DONE（G4） |
 | D4 | 多个仓库 | `new Date().toISOString()` 与 `nowIso()` 并存 | DONE（G5，仅干净文件） |
-| D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | DEFERRED |
+| D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | DONE（G4） |
 | D6 | 主题偏好 | localStorage 与 IndexedDB 双写（有意设计） | 记录，保留 |
 | D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | DONE（G6） |
-| D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DEFERRED |
+| D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DONE（G8） |
 | D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | DONE（G9） |
 
 ## 5. 规范偏离清单
@@ -87,7 +89,7 @@ src/content ──> src/types
 | ID | 偏离 | 建议 |
 | --- | --- | --- |
 | V1 | 缺少分层/依赖方向的自动化约束 | DONE（G7，`scripts/check-architecture.ts` 纳入 verify） |
-| V2 | `config.mts` 因配置加载限制使用相对路径与 JSON 强转 | 提取共享课程访问器后统一（DEFERRED） |
+| V2 | `config.mts` 因配置加载限制使用相对路径与 JSON 强转 | DONE（G8，共享 `src/content/curriculum.ts`） |
 
 ## 6. 任务池
 
@@ -99,8 +101,8 @@ src/content ──> src/types
 | G5 | 时间戳生成归一，仅干净仓库（D4） | COMPLETED | 单测 + typecheck |
 | G9 | 分析统计累加逻辑归一（D10） | COMPLETED | 单测 + typecheck |
 | G7 | 架构分层防回归脚本（V1） | COMPLETED | `architecture:check` + typecheck |
-| G4 | 备份表清单统一（D3） | DEFERRED | 与未提交工作重叠 |
-| G8 | 配置与内容共享课程访问器（D9） | DEFERRED | 与未提交工作重叠 |
+| G4 | 备份表清单统一与版本号单一来源（D3/D5） | COMPLETED | 单测 + typecheck + docs:build |
+| G8 | 配置与内容共享课程访问器（D9） | COMPLETED | typecheck + docs:build |
 
 ## 7. 执行记录
 
@@ -117,6 +119,8 @@ src/content ──> src/types
 | `9f3ef7b` | 进度模块归一并补充测试 | typecheck 0 + 50 单测通过 |
 | `0029241` | verify 纳入重复题检测 | `content:check-duplicates` 0 对重复 |
 | `685ee84` | 架构校验脚本可测试化并补充契约测试 | `architecture:check` 通过 + 54 单测通过 |
+| `b276a47` | 备份模块统一表清单并单一来源版本号 | typecheck 0 + 54 单测通过 + docs:build 0 |
+| `ab0dd59` | 课程数据访问器单一来源 | typecheck 0 + docs:build 0 + architecture:check 通过（49 文件） |
 
 ## 8. 验收标准映射
 
