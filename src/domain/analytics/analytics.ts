@@ -1,4 +1,5 @@
 import type { CourseProgress, ExamAttempt, PracticeAttempt } from '@/types'
+import { isCompletedExamAttempt } from '@/domain/exam/exam-status'
 
 export type MasteryLevel = 'insufficient' | 'weak' | 'developing' | 'proficient'
 
@@ -16,7 +17,7 @@ type StatEntry = { total: number; correct: number }
 function accumulateExamStats(attempts: ExamAttempt[]): Map<string, StatEntry> {
   const acc = new Map<string, StatEntry>()
   for (const attempt of attempts) {
-    if (attempt.status !== 'submitted' && attempt.status !== 'timeout') continue
+    if (!isCompletedExamAttempt(attempt)) continue
     for (const stat of attempt.domainStats ?? []) {
       const entry = acc.get(stat.domainId) ?? { total: 0, correct: 0 }
       entry.total += stat.total
@@ -69,7 +70,7 @@ export function practiceStats(attempts: PracticeAttempt[]) {
 
 export function examTrend(attempts: ExamAttempt[]) {
   return attempts
-    .filter((a) => a.status !== 'in_progress' && typeof a.score === 'number')
+    .filter((a) => isCompletedExamAttempt(a) && typeof a.score === 'number')
     .sort((a, b) => (a.submittedAt ?? a.startedAt).localeCompare(b.submittedAt ?? b.startedAt))
     .map((a) => ({
       id: a.id,

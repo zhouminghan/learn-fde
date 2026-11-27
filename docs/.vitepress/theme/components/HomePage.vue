@@ -126,6 +126,9 @@ import { computed, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { BookOpen, FlaskConical, FileQuestion, GraduationCap } from '@lucide/vue'
 import { curriculum } from '@/content'
+import { weakestDomains } from '@/domain/analytics/analytics'
+import { isCompletedExamAttempt } from '@/domain/exam/exam-status'
+import { continueLesson as resolveContinueLesson } from '@/domain/progress/progress'
 import type { ExamAttempt, PracticeAttempt, CourseProgress } from '@/types'
 
 const { site } = useData()
@@ -160,48 +163,24 @@ const practiceTotal = computed(() =>
   practice.value.reduce((sum, a) => sum + a.total, 0)
 )
 
-const examCount = computed(() => exams.value.filter((a) => a.status !== 'in_progress').length)
+const examCount = computed(() => exams.value.filter(isCompletedExamAttempt).length)
 
 const lastScore = computed(() => {
-  const done = exams.value.filter((a) => a.status !== 'in_progress' && typeof a.score === 'number')
+  const done = exams.value.filter((a) => isCompletedExamAttempt(a) && typeof a.score === 'number')
   return done.length ? Math.round(done[done.length - 1].score ?? 0) : '—'
 })
 
-const continueLesson = computed(() => {
-  const done = new Set(progress.value.filter((p) => p.status === 'completed').map((p) => p.lessonId))
-  const ordered = [...curriculum.lessons].sort((a, b) => a.order - b.order)
-  const inProgress = ordered
-    .filter((l) => progress.value.find((p) => p.lessonId === l.id)?.status === 'in_progress')
-    .sort((a, b) => (lastVisit(b.id) ?? '').localeCompare(lastVisit(a.id) ?? ''))
-  return inProgress[0] ?? ordered.find((l) => !done.has(l.id))
-})
+const continueLesson = computed(() =>
+  resolveContinueLesson(curriculum.lessons, progress.value)
+)
 
-function lastVisit(id: string) {
-  return progress.value.find((p) => p.lessonId === id)?.lastVisitedAt
-}
-
-const weakDomains = computed(() => {
-  const done = exams.value.filter(
-    (a) => a.status !== 'in_progress' && Array.isArray(a.domainStats)
+const weakDomains = computed(() =>
+  weakestDomains(
+    exams.value,
+    curriculum.domains.map((d) => ({ id: d.id, title: d.shortTitle })),
+    3
   )
-  const acc = new Map<string, { total: number; correct: number }>()
-  for (const a of done) {
-    for (const s of a.domainStats ?? []) {
-      const e = acc.get(s.domainId) ?? { total: 0, correct: 0 }
-      e.total += s.total
-      e.correct += s.correct
-      acc.set(s.domainId, e)
-    }
-  }
-  return [...acc.entries()]
-    .map(([domainId, v]) => ({
-      domainId,
-      title: curriculum.domains.find((d) => d.id === domainId)?.shortTitle ?? domainId,
-      accuracy: v.total > 0 ? v.correct / v.total : 0
-    }))
-    .sort((a, b) => a.accuracy - b.accuracy)
-    .slice(0, 3)
-})
+)
 
 onMounted(async () => {
   try {
