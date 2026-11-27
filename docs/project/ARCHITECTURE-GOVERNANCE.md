@@ -85,6 +85,7 @@ src/content ──> src/types
 | D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | DONE（G9） |
 | D11 | `HomePage.vue` | 手写 `continueLesson` 与 `weakestDomains` 的并行实现 | DONE（G11） |
 | D12 | `HomePage.vue` / `RecordsPage.vue` | 练习总量 `reduce` 与 `practiceStats` 重复 | DONE（G12） |
+| D13 | `scripts/validate-content.ts` | 题量覆盖校验内联在 CLI 脚本中 | DONE（G13） |
 
 ## 5. 规范偏离清单
 
@@ -107,6 +108,7 @@ src/content ──> src/types
 | G8 | 配置与内容共享课程访问器（D9） | COMPLETED | typecheck + docs:build |
 | G11 | 考试生命周期谓词归一并消除首页并行实现（D11） | COMPLETED | 56 单测 + typecheck + docs:build |
 | G12 | 练习统计复用领域实现（D12） | COMPLETED | typecheck + docs:build |
+| G13 | 题量覆盖校验提取到领域模块（D13） | COMPLETED | 58 单测 + content:validate + docs:build |
 
 ## 7. 执行记录
 
@@ -127,6 +129,7 @@ src/content ──> src/types
 | `ab0dd59` | 课程数据访问器单一来源 | typecheck 0 + docs:build 0 + architecture:check 通过（49 文件） |
 | `73af57e` | 考试生命周期谓词归一并消除首页并行实现 | 56 单测通过 + docs:build 0 + architecture:check 通过（50 文件） |
 | `d4eb98b` | 练习统计复用领域实现 | typecheck 0 + docs:build 0 |
+| `3aa30de` | 题量覆盖校验提取到领域模块 | 58 单测通过 + content:validate 0 + docs:build 0 |
 
 ## 8. 验收标准映射
 
