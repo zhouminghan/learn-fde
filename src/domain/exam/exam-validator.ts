@@ -84,3 +84,44 @@ export function validateQuestionBank(questions: Question[]): string[] {
   }
   return errors
 }
+
+export interface DomainCoverage {
+  domainId: string
+  singleRequired: number
+  multipleRequired: number
+  singleAvailable: number
+  multipleAvailable: number
+}
+
+export function questionCoverage(
+  questions: Question[],
+  blueprint: ExamBlueprint
+): DomainCoverage[] {
+  const published = questions.filter((q) => q.status === 'published')
+  return blueprint.domainTargets.map((target) => {
+    const singleAvailable = published.filter(
+      (q) => q.domainId === target.domainId && q.type === 'single'
+    ).length
+    const multipleAvailable = published.filter(
+      (q) => q.domainId === target.domainId && q.type === 'multiple'
+    ).length
+    return {
+      domainId: target.domainId,
+      singleRequired: target.singleCount,
+      multipleRequired: target.multipleCount,
+      singleAvailable,
+      multipleAvailable
+    }
+  })
+}
+
+export function isCoverageSufficient(
+  questions: Question[],
+  blueprint: ExamBlueprint
+): boolean {
+  return questionCoverage(questions, blueprint).every(
+    (coverage) =>
+      coverage.singleAvailable >= coverage.singleRequired &&
+      coverage.multipleAvailable >= coverage.multipleRequired
+  )
+}

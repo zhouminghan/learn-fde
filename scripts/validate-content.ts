@@ -1,5 +1,6 @@
 import { loadAllQuestions } from '../src/content'
 import {
+  questionCoverage,
   validateBlueprint,
   validateQuestionBank
 } from '../src/domain/exam/exam-validator'
@@ -10,10 +11,8 @@ const errors = validateQuestionBank(questions)
 const blueprintErrors = validateBlueprint(examBlueprint)
 
 const published = questions.filter((q) => q.status === 'published')
-const domainCounts = new Map<string, number>()
 const typeCounts = { single: 0, multiple: 0 }
 for (const q of published) {
-  domainCounts.set(q.domainId, (domainCounts.get(q.domainId) ?? 0) + 1)
   typeCounts[q.type] += 1
 }
 
@@ -32,17 +31,13 @@ if (blueprintErrors.length > 0) {
 }
 
 console.log(`已发布题目：${published.length} 道（单选 ${typeCounts.single}，多选 ${typeCounts.multiple}）`)
-for (const target of examBlueprint.domainTargets) {
-  const available = published.filter(
-    (q) => q.domainId === target.domainId && q.type === 'single'
-  ).length
-  const multipleAvailable = published.filter(
-    (q) => q.domainId === target.domainId && q.type === 'multiple'
-  ).length
-  const ok = available >= target.singleCount && multipleAvailable >= target.multipleCount
+for (const coverage of questionCoverage(questions, examBlueprint)) {
+  const ok =
+    coverage.singleAvailable >= coverage.singleRequired &&
+    coverage.multipleAvailable >= coverage.multipleRequired
   if (!ok) failed = true
   console.log(
-    `  ${target.domainId}: 需单选 ${target.singleCount}/多选 ${target.multipleCount}，现有 ${available}/${multipleAvailable} ${ok ? 'OK' : '不足'}`
+    `  ${coverage.domainId}: 需单选 ${coverage.singleRequired}/多选 ${coverage.multipleRequired}，现有 ${coverage.singleAvailable}/${coverage.multipleAvailable} ${ok ? 'OK' : '不足'}`
   )
 }
 
