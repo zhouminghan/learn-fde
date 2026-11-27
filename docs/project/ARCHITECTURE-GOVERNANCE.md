@@ -130,6 +130,7 @@ src/content ──> src/types
 | `73af57e` | 考试生命周期谓词归一并消除首页并行实现 | 56 单测通过 + docs:build 0 + architecture:check 通过（50 文件） |
 | `d4eb98b` | 练习统计复用领域实现 | typecheck 0 + docs:build 0 |
 | `3aa30de` | 题量覆盖校验提取到领域模块 | 58 单测通过 + content:validate 0 + docs:build 0 |
+| `796ef2c` | 删除无调用方的死代码导出 | typecheck 0 + 58 单测通过 + docs:build 0 |
 
 ## 8. 验收标准映射
 
