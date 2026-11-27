@@ -11,14 +11,18 @@
 - 不可破坏：现有功能、IndexedDB 数据结构与历史备份格式、课程 ID/路由、题目 ID、对外契约。
 - 数据保护：页面层不得直接访问 IndexedDB；判分/组卷/统计/校验等规则必须位于独立模块并有测试。
 
-## 2. 架构地图
+### 基线说明
+
+主工作区 `main` 存在未提交的 FDE 体系升级工作（30 天 Pilot、Anthropic 课程融合等），涉及 `backup.ts`、`database.ts`、`content/index.ts`、`types/index.ts`、`exam-generator.ts`、`config.mts`、`validate-content.ts` 及多个页面组件。本分支以 HEAD `755a01b` 为基线，**不包含**这些未提交改动。与上述未提交文件重叠的目标标记为 `DEFERRED`，避免与用户进行中工作冲突；仅重构 HEAD 中干净、无重叠的文件。
+
+## 2. 架构地图（HEAD 基线）
 
 ### 2.1 分层与职责
 
 | 层 | 目录 | 权威职责 |
 | --- | --- | --- |
 | 类型与数据契约 | `src/types/` | 所有跨层数据结构、枚举、契约的唯一来源 |
-| 静态内容 | `src/content/` | 课程、蓝图、题库、实验室、Pilot 场景的内容事实来源 |
+| 静态内容 | `src/content/` | 课程、蓝图、题库、实验室的内容事实来源 |
 | 领域逻辑 | `src/domain/` | 组卷、判分、统计、进度、实验执行的纯业务规则 |
 | 数据访问 | `src/storage/` | Dexie 数据库、Repository、设置、备份/导入 |
 | 通用工具 | `src/utils/` | ID 与时间戳等无业务语义的基础设施 |
@@ -48,7 +52,7 @@ src/content ──> src/types
 
 | 状态 | 权威所有者 | 备注 |
 | --- | --- | --- |
-| 课程进度/练习/考试/错题/收藏/笔记/Pilot/设置 | `src/storage/repositories/*`（IndexedDB） | 页面层仅调用 Repository |
+| 课程进度/练习/考试/错题/收藏/笔记/设置 | `src/storage/repositories/*`（IndexedDB，7 张表） | 页面层仅调用 Repository |
 | 主题偏好 | `src/storage/settings.ts`（IndexedDB，可备份）+ `theme-preference.ts`（localStorage，启动防闪烁） | 见 D6 |
 | 学习数据备份 | `src/storage/backup.ts` | `learn-fde-backup` v1 |
 
@@ -69,40 +73,41 @@ src/content ──> src/types
 
 | ID | 位置 | 问题 | 处置 |
 | --- | --- | --- | --- |
-| D1 | `src/domain/exam/exam-scoring.ts` | 答案正确性排序比较在 `isAnswerCorrect`/`scoreQuestion` 重复；逐题计分在 `scoreExam`/`computeDomainStats` 重复 | 待迁移为唯一实现 |
-| D2 | `scripts/validate-content.ts` | 课程元数据校验内联在脚本中，而非领域模块 | 待提取 |
-| D3 | `src/storage/backup.ts` | 8 张表的清单在读取/导入/清空三处重复 | 待统一 |
-| D4 | 多个仓库 | 时间戳 `new Date().toISOString()` 与 `nowIso()` 并存 | 待归一 |
-| D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | 记录，低优先级 |
+| D1 | `src/domain/exam/exam-scoring.ts` | 答案正确性排序比较与逐题计分各重复两处 | DONE（G2） |
+| D3 | `src/storage/backup.ts` | 7 张表清单在读取/导入/清空三处重复 | DEFERRED（与未提交工作重叠） |
+| D4 | 多个仓库 | `new Date().toISOString()` 与 `nowIso()` 并存 | PENDING（仅干净文件） |
+| D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | DEFERRED |
 | D6 | 主题偏好 | localStorage 与 IndexedDB 双写（有意设计） | 记录，保留 |
-| D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | 待清理 |
-| D8 | `src/content/index.ts` | JSON 导入使用 `as unknown as` 强转 | 记录，低优先级 |
-| D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | 待评估 |
+| D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | PENDING |
+| D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DEFERRED |
+| D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | PENDING |
 
 ## 5. 规范偏离清单
 
 | ID | 偏离 | 建议 |
 | --- | --- | --- |
-| V1 | 缺少架构/依赖方向的自动化约束（如 eslint-boundaries） | 建立轻量 AST 检查或 ESLint 规则 |
-| V2 | `config.mts` 因 VitePress 配置加载限制使用相对路径与 JSON 强转 | 提取共享课程访问器后统一 |
-| V3 | 无 CI 强制 `content:check-duplicates` | 评估纳入 verify |
+| V1 | 缺少分层/依赖方向的自动化约束 | 建立轻量 AST 检查脚本并纳入 verify |
+| V2 | `config.mts` 因配置加载限制使用相对路径与 JSON 强转 | 提取共享课程访问器后统一（DEFERRED） |
 
 ## 6. 任务池
 
 | Task | 目标 | 状态 | 验收 |
 | --- | --- | --- | --- |
-| G1 | 建立治理主记录与 ADR 约定 | COMPLETED | 本文件 + `adr/README.md` |
-| G2 | 判分逻辑归一为唯一实现（D1） | PENDING | 单测 + typecheck |
-| G3 | 课程校验提取到领域模块（D2） | PENDING | 单测 + content:validate |
-| G4 | 备份表清单统一（D3） | PENDING | 单测 + typecheck |
-| G5 | 时间戳生成归一（D4） | PENDING | 单测 + typecheck |
+| G1 | 建立治理主记录与 ADR 约定 | COMPLETED | `ARCHITECTURE-GOVERNANCE.md` + `adr/` |
+| G2 | 判分逻辑归一为唯一实现（D1） | COMPLETED | 单测 + typecheck |
 | G6 | 实验引擎局部变量命名清理（D7） | PENDING | 单测 + typecheck |
-| G7 | 架构防回归约束（V1） | PENDING | 新增 lint/脚本 |
-| G8 | 配置与内容共享课程访问器（D9） | PENDING | typecheck + docs:build |
+| G5 | 时间戳生成归一，仅干净仓库（D4） | PENDING | 单测 + typecheck |
+| G9 | 分析统计累加逻辑归一（D10） | PENDING | 单测 + typecheck |
+| G7 | 架构分层防回归脚本（V1） | PENDING | 新脚本 + typecheck |
+| G4 | 备份表清单统一（D3） | DEFERRED | 与未提交工作重叠 |
+| G8 | 配置与内容共享课程访问器（D9） | DEFERRED | 与未提交工作重叠 |
 
 ## 7. 执行记录
 
-每批迁移完成后在此追加：提交哈希、修改文件、验证命令与真实输出摘要。
+| 提交 | 内容 | 验证 |
+| --- | --- | --- |
+| `f05209a` | 建立治理主记录与 ADR 约定 | 无代码改动 |
+| `8d5dded` | 判分逻辑归一为唯一实现 | typecheck 0 + 46 单测通过 |
 
 ## 8. 验收标准映射
 
@@ -111,7 +116,7 @@ src/content ──> src/types
 | 每种核心业务概念有唯一权威实现 | 第 4 节重复清单逐项闭环 |
 | 每个核心模块职责清晰、接口公开 | 第 2 节架构地图 |
 | 无未经说明的多套实现 | 第 4 节（D6 为有意双写） |
-| 无未经批准的循环依赖 | 第 2.2 节 + 待建 V1 约束 |
+| 无未经批准的循环依赖 | 第 2.2 节 + G7 约束 |
 | 业务逻辑与 UI/存储/框架解耦 | 第 2 节分层 |
 | 新增功能可在明确边界内完成 | 第 2 节 |
 | 关键规范有自动化防回归 | Task G7 |
