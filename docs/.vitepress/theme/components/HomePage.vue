@@ -126,7 +126,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { BookOpen, FlaskConical, FileQuestion, GraduationCap } from '@lucide/vue'
 import { curriculum } from '@/content'
-import { weakestDomains } from '@/domain/analytics/analytics'
+import { practiceStats, weakestDomains } from '@/domain/analytics/analytics'
 import { isCompletedExamAttempt } from '@/domain/exam/exam-status'
 import { continueLesson as resolveContinueLesson } from '@/domain/progress/progress'
 import type { ExamAttempt, PracticeAttempt, CourseProgress } from '@/types'
@@ -159,9 +159,7 @@ const progressPercent = computed(() => {
   return Math.round((done / curriculum.lessons.length) * 100)
 })
 
-const practiceTotal = computed(() =>
-  practice.value.reduce((sum, a) => sum + a.total, 0)
-)
+const practiceTotal = computed(() => practiceStats(practice.value).total)
 
 const examCount = computed(() => exams.value.filter(isCompletedExamAttempt).length)
 

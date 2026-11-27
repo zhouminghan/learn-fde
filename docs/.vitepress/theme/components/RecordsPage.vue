@@ -103,7 +103,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { curriculum, loadPublishedQuestions } from '@/content'
-import { domainMastery, reviewRecommendations } from '@/domain/analytics/analytics'
+import { domainMastery, practiceStats, reviewRecommendations } from '@/domain/analytics/analytics'
 import { isCompletedExamAttempt } from '@/domain/exam/exam-status'
 import type { CourseProgress, ExamAttempt, PracticeAttempt, Question, WrongQuestionRecord } from '@/types'
 
@@ -123,10 +123,10 @@ const coursePercent = computed(() => {
   return Math.round((done / lessons.length) * 100)
 })
 
-const practiceTotal = computed(() => practice.value.reduce((s, a) => s + a.total, 0))
+const practiceSummary = computed(() => practiceStats(practice.value))
+const practiceTotal = computed(() => practiceSummary.value.total)
 const practiceAccuracy = computed(() => {
-  const total = practice.value.reduce((s, a) => s + a.total, 0)
-  const correct = practice.value.reduce((s, a) => s + a.correctCount, 0)
+  const { total, correct } = practiceSummary.value
   return total > 0 ? Math.round((correct / total) * 100) : 0
 })
 
