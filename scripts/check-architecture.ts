@@ -1,8 +1,10 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { posix } from 'node:path'
 import ts from 'typescript'
 
-const root = process.cwd()
+export interface ArchitectureFile {
+  relPath: string
+  source: string
+}
 
 interface Rule {
   name: string
@@ -44,15 +46,11 @@ const rules: Rule[] = [
   }
 ]
 
-function sourceFiles(directory: string): string[] {
-  const result: string[] = []
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist') continue
-    const path = join(directory, entry.name)
-    if (entry.isDirectory()) result.push(...sourceFiles(path))
-    else if (/\.(ts|mts|vue)$/.test(entry.name)) result.push(path)
-  }
-  return result
+function normalize(p: string): string {
+  return p
+    .replace(/\\/g, '/')
+    .replace(/\.(ts|mts|js|json|vue)$/, '')
+    .replace(/\/index$/, '')
 }
 
 function vueScriptBlock(source: string): string {
@@ -62,11 +60,11 @@ function vueScriptBlock(source: string): string {
   return match?.[1] ?? ''
 }
 
-function importSpecifiers(source: string, filePath: string): string[] {
-  const isVue = filePath.endsWith('.vue')
+function importSpecifiers(source: string, relPath: string): string[] {
+  const isVue = relPath.endsWith('.vue')
   const text = isVue ? vueScriptBlock(source) : source
   const sourceFile = ts.createSourceFile(
-    filePath,
+    relPath,
     text,
     ts.ScriptTarget.Latest,
     true,
@@ -91,15 +89,11 @@ function importSpecifiers(source: string, filePath: string): string[] {
   return specs
 }
 
-function normalize(p: string): string {
-  return p.replace(/\\/g, '/').replace(/\.(ts|mts|js|json|vue)$/, '').replace(/\/index$/, '')
-}
-
-function resolveSpecifier(spec: string, fromFile: string): string | null {
-  if (spec.startsWith('@/')) return normalize(spec.slice(2))
+function resolveSpecifier(spec: string, fromRel: string): string | null {
+  if (spec.startsWith('@/')) return normalize(`src/${spec.slice(2)}`)
   if (spec.startsWith('.')) {
-    const absolute = join(dirname(fromFile), spec)
-    return normalize(relative(root, absolute)) || null
+    const joined = posix.normalize(posix.join(posix.dirname(fromRel), spec))
+    return normalize(joined) || null
   }
   return normalize(spec)
 }
@@ -112,30 +106,27 @@ function isDenied(resolved: string, deny: string[]): boolean {
   )
 }
 
-const violations: string[] = []
-const files = [...sourceFiles(join(root, 'src')), ...sourceFiles(join(root, 'docs/.vitepress'))]
+export function checkArchitecture(files: ArchitectureFile[]): string[] {
+  const violations: string[] = []
 
-for (const file of files) {
-  const rel = normalize(relative(root, file))
-  const applicable = rules.filter((rule) => rel === rule.from || rel.startsWith(`${rule.from}/`))
-  if (applicable.length === 0) continue
+  for (const file of files) {
+    const rel = normalize(file.relPath)
+    const applicable = rules.filter(
+      (rule) => rel === rule.from || rel.startsWith(`${rule.from}/`)
+    )
+    if (applicable.length === 0) continue
 
-  const source = readFileSync(file, 'utf8')
-  for (const spec of importSpecifiers(source, file)) {
-    const resolved = resolveSpecifier(spec, file)
-    if (resolved === null) continue
-    for (const rule of applicable) {
-      if (isDenied(resolved, rule.deny)) {
-        violations.push(`${rule.name}: ${rel} 引用了 ${spec}（${rule.message}）`)
+    for (const spec of importSpecifiers(file.source, rel)) {
+      const resolved = resolveSpecifier(spec, rel)
+      if (resolved === null) continue
+      for (const rule of applicable) {
+        if (isDenied(resolved, rule.deny)) {
+          violations.push(`${rule.name}: ${rel} 引用了 ${spec}（${rule.message}）`)
+        }
       }
     }
   }
+
+  return violations
 }
 
-if (violations.length > 0) {
-  console.error('架构分层校验失败：')
-  for (const violation of violations) console.error(`  - ${violation}`)
-  process.exit(1)
-}
-
-console.log(`架构分层校验通过（${files.length} 个源文件）`)
