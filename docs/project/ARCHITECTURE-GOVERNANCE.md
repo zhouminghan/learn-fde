@@ -91,7 +91,7 @@ src/content ──> src/types
 
 | ID | 偏离 | 建议 |
 | --- | --- | --- |
-| V1 | 缺少分层/依赖方向的自动化约束 | DONE（G7，`scripts/check-architecture.ts` 纳入 verify） |
+| V1 | 缺少分层/依赖方向的自动化约束 | DONE（G7，`scripts/check-architecture.ts` 含分层与循环检测，纳入 verify） |
 | V2 | `config.mts` 因配置加载限制使用相对路径与 JSON 强转 | DONE（G8，共享 `src/content/curriculum.ts`） |
 
 ## 6. 任务池
@@ -131,6 +131,7 @@ src/content ──> src/types
 | `d4eb98b` | 练习统计复用领域实现 | typecheck 0 + docs:build 0 |
 | `3aa30de` | 题量覆盖校验提取到领域模块 | 58 单测通过 + content:validate 0 + docs:build 0 |
 | `796ef2c` | 删除无调用方的死代码导出 | typecheck 0 + 58 单测通过 + docs:build 0 |
+| `1b72d66` | 架构校验增加循环依赖检测 | `architecture:check` 通过 + 60 单测通过 |
 
 ## 8. 验收标准映射
 
