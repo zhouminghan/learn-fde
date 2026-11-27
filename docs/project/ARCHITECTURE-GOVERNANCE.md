@@ -75,18 +75,18 @@ src/content ──> src/types
 | --- | --- | --- | --- |
 | D1 | `src/domain/exam/exam-scoring.ts` | 答案正确性排序比较与逐题计分各重复两处 | DONE（G2） |
 | D3 | `src/storage/backup.ts` | 7 张表清单在读取/导入/清空三处重复 | DEFERRED（与未提交工作重叠） |
-| D4 | 多个仓库 | `new Date().toISOString()` 与 `nowIso()` 并存 | PENDING（仅干净文件） |
+| D4 | 多个仓库 | `new Date().toISOString()` 与 `nowIso()` 并存 | DONE（G5，仅干净文件） |
 | D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | DEFERRED |
 | D6 | 主题偏好 | localStorage 与 IndexedDB 双写（有意设计） | 记录，保留 |
-| D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | PENDING |
+| D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | DONE（G6） |
 | D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DEFERRED |
-| D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | PENDING |
+| D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | DONE（G9） |
 
 ## 5. 规范偏离清单
 
 | ID | 偏离 | 建议 |
 | --- | --- | --- |
-| V1 | 缺少分层/依赖方向的自动化约束 | 建立轻量 AST 检查脚本并纳入 verify |
+| V1 | 缺少分层/依赖方向的自动化约束 | DONE（G7，`scripts/check-architecture.ts` 纳入 verify） |
 | V2 | `config.mts` 因配置加载限制使用相对路径与 JSON 强转 | 提取共享课程访问器后统一（DEFERRED） |
 
 ## 6. 任务池
@@ -95,10 +95,10 @@ src/content ──> src/types
 | --- | --- | --- | --- |
 | G1 | 建立治理主记录与 ADR 约定 | COMPLETED | `ARCHITECTURE-GOVERNANCE.md` + `adr/` |
 | G2 | 判分逻辑归一为唯一实现（D1） | COMPLETED | 单测 + typecheck |
-| G6 | 实验引擎局部变量命名清理（D7） | PENDING | 单测 + typecheck |
-| G5 | 时间戳生成归一，仅干净仓库（D4） | PENDING | 单测 + typecheck |
-| G9 | 分析统计累加逻辑归一（D10） | PENDING | 单测 + typecheck |
-| G7 | 架构分层防回归脚本（V1） | PENDING | 新脚本 + typecheck |
+| G6 | 实验引擎局部变量命名清理（D7） | COMPLETED | 单测 + typecheck |
+| G5 | 时间戳生成归一，仅干净仓库（D4） | COMPLETED | 单测 + typecheck |
+| G9 | 分析统计累加逻辑归一（D10） | COMPLETED | 单测 + typecheck |
+| G7 | 架构分层防回归脚本（V1） | COMPLETED | `architecture:check` + typecheck |
 | G4 | 备份表清单统一（D3） | DEFERRED | 与未提交工作重叠 |
 | G8 | 配置与内容共享课程访问器（D9） | DEFERRED | 与未提交工作重叠 |
 
@@ -108,6 +108,11 @@ src/content ──> src/types
 | --- | --- | --- |
 | `f05209a` | 建立治理主记录与 ADR 约定 | 无代码改动 |
 | `8d5dded` | 判分逻辑归一为唯一实现 | typecheck 0 + 46 单测通过 |
+| `a34dc8e` | 修正治理基线到 HEAD 并调整任务池 | 无代码改动 |
+| `74e3275` | 实验引擎局部变量消除遮蔽 | typecheck 0 + 46 单测通过 |
+| `a8a73c1` | 时间戳生成归一为 nowIso | typecheck 0 + 46 单测通过 |
+| `92c9c30` | 分析统计累加逻辑归一 | typecheck 0 + 46 单测通过 |
+| `c4efbec` | 增加架构分层防回归校验 | `architecture:check` 通过（48 文件）+ typecheck 0 + docs:build 0 |
 
 ## 8. 验收标准映射
 
