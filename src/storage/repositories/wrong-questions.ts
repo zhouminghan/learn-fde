@@ -1,4 +1,5 @@
 import type { WrongQuestionRecord } from '@/types'
+import { nowIso } from '@/utils/id'
 import { getDatabase } from '../database'
 
 export async function recordWrongAnswer(
@@ -7,7 +8,7 @@ export async function recordWrongAnswer(
 ): Promise<void> {
   const db = getDatabase()
   const existing = await db.wrongQuestions.get(questionId)
-  const now = new Date().toISOString()
+  const now = nowIso()
   await db.wrongQuestions.put({
     questionId,
     wrongCount: (existing?.wrongCount ?? 0) + 1,

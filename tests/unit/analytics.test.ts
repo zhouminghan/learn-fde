@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { CourseProgress, ExamAttempt } from '@/types'
-import { courseCompletion, weakestDomains, domainMastery, reviewRecommendations } from '@/domain/analytics/analytics'
+import type { CourseProgress, ExamAttempt, PracticeAttempt } from '@/types'
+import { courseCompletion, weakestDomains, domainMastery, reviewRecommendations, practiceStats } from '@/domain/analytics/analytics'
 
 describe('courseCompletion', () => {
   const progress: CourseProgress[] = [
@@ -13,6 +13,31 @@ describe('courseCompletion', () => {
     expect(result.completed).toBe(1)
     expect(result.inProgress).toBe(1)
     expect(result.percent).toBe(0.2)
+  })
+})
+
+describe('practiceStats', () => {
+  function attempt(total: number, correctCount: number): PracticeAttempt {
+    return {
+      id: `p${total}-${correctCount}`,
+      startedAt: '2026-11-10',
+      finishedAt: '2026-11-10',
+      mode: 'sequential',
+      filters: { domainIds: [], lessonIds: [], types: [], difficulties: [] },
+      questionIds: [],
+      answers: {},
+      correctCount,
+      total
+    }
+  }
+
+  it('聚合答题总量、正确数与正确率', () => {
+    const result = practiceStats([attempt(3, 2), attempt(5, 3)])
+    expect(result).toEqual({ sessions: 2, total: 8, correct: 5, accuracy: 5 / 8 })
+  })
+
+  it('无记录时正确率为 0', () => {
+    expect(practiceStats([])).toEqual({ sessions: 0, total: 0, correct: 0, accuracy: 0 })
   })
 })
 

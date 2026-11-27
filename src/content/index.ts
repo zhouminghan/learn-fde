@@ -1,5 +1,4 @@
-import type { Curriculum, ExamBlueprint, Question } from '@/types'
-import curriculumJson from './curriculum.json'
+import type { ExamBlueprint, Question } from '@/types'
 import blueprintJson from './exam-blueprint.json'
 import aiAgentBasics from './questions/ai-agent-basics.json'
 import adpCapabilities from './questions/adp-capabilities.json'
@@ -8,7 +7,7 @@ import evaluationOptimization from './questions/evaluation-optimization.json'
 import supplementary from './questions/supplementary.json'
 import anthropicCore from './questions/anthropic-core.json'
 
-export const curriculum = curriculumJson as unknown as Curriculum
+export { curriculum, lessonById, domainById } from './curriculum'
 export const examBlueprint = blueprintJson as unknown as ExamBlueprint
 
 export const questionFiles = {
@@ -33,12 +32,4 @@ export function loadAllQuestions(): Question[] {
 
 export function loadPublishedQuestions(): Question[] {
   return loadAllQuestions().filter((q) => q.status === 'published')
-}
-
-export function lessonById(id: string) {
-  return curriculum.lessons.find((l) => l.id === id)
-}
-
-export function domainById(id: string) {
-  return curriculum.domains.find((d) => d.id === id)
 }

@@ -1,4 +1,5 @@
 import type { ExamBlueprint, Question, QuestionType } from '@/types'
+import { isExamEligible } from './exam-status'
 
 export interface GenerateExamInput {
   seed: string
@@ -49,8 +50,7 @@ function poolOf(
     (q) =>
       q.domainId === domainId &&
       q.type === type &&
-      q.status === 'published' &&
-      q.examEligible !== false
+      isExamEligible(q)
   )
 }
 

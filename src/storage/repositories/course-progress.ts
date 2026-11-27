@@ -1,4 +1,5 @@
 import type { CourseProgress, CourseProgressStatus } from '@/types'
+import { nowIso } from '@/utils/id'
 import { getDatabase } from '../database'
 
 export async function getCourseProgress(lessonId: string) {
@@ -15,7 +16,7 @@ export async function visitLesson(
 ): Promise<void> {
   const db = getDatabase()
   const existing = await db.courseProgress.get(lessonId)
-  const now = new Date().toISOString()
+  const now = nowIso()
   await db.courseProgress.put({
     lessonId,
     status: existing?.status === 'completed' ? 'completed' : 'in_progress',
@@ -31,7 +32,7 @@ export async function setLessonStatus(
 ): Promise<void> {
   const db = getDatabase()
   const existing = await db.courseProgress.get(lessonId)
-  const now = new Date().toISOString()
+  const now = nowIso()
   await db.courseProgress.put({
     lessonId,
     status,
@@ -47,7 +48,7 @@ export async function resetLesson(lessonId: string): Promise<void> {
   await db.courseProgress.put({
     lessonId,
     status: 'not_started',
-    lastVisitedAt: new Date().toISOString(),
+    lastVisitedAt: nowIso(),
     completedAt: undefined,
     readSeconds: existing?.readSeconds ?? 0
   })

@@ -1,9 +1,24 @@
 import type { ExportBundle } from '@/types'
-import { getDatabase } from './database'
+import { nowIso } from '@/utils/id'
+import packageJson from '../../package.json'
+import { getDatabase, type LearnFDEDatabase } from './database'
 
 export const BACKUP_SCHEMA = 'learn-fde-backup'
 export const BACKUP_VERSION = 1
-export const APP_VERSION = '0.1.0'
+export const APP_VERSION: string = packageJson.version
+
+function backupTables(db: LearnFDEDatabase) {
+  return [
+    db.courseProgress,
+    db.practiceAttempts,
+    db.examAttempts,
+    db.wrongQuestions,
+    db.bookmarks,
+    db.userNotes,
+    db.appSettings,
+    db.pilotRuns
+  ]
+}
 
 export async function createExportBundle(): Promise<ExportBundle> {
   const db = getDatabase()
@@ -23,7 +38,7 @@ export async function createExportBundle(): Promise<ExportBundle> {
     schema: BACKUP_SCHEMA,
     version: BACKUP_VERSION,
     appVersion: APP_VERSION,
-    exportedAt: new Date().toISOString(),
+    exportedAt: nowIso(),
     data: {
       courseProgress,
       practiceAttempts,
@@ -55,18 +70,10 @@ export function parseBackup(json: string): { ok: true; bundle: ExportBundle } | 
 
 export async function importBundle(bundle: ExportBundle): Promise<void> {
   const db = getDatabase()
+  const tables = backupTables(db)
   await db.transaction(
     'rw',
-    [
-      db.courseProgress,
-      db.practiceAttempts,
-      db.examAttempts,
-      db.wrongQuestions,
-      db.bookmarks,
-      db.userNotes,
-      db.appSettings,
-      db.pilotRuns
-    ],
+    tables,
     async () => {
       await db.courseProgress.bulkPut(bundle.data.courseProgress ?? [])
       await db.practiceAttempts.bulkPut(bundle.data.practiceAttempts ?? [])
@@ -82,27 +89,12 @@ export async function importBundle(bundle: ExportBundle): Promise<void> {
 
 export async function clearAllData(): Promise<void> {
   const db = getDatabase()
+  const tables = backupTables(db)
   await db.transaction(
     'rw',
-    [
-      db.courseProgress,
-      db.practiceAttempts,
-      db.examAttempts,
-      db.wrongQuestions,
-      db.bookmarks,
-      db.userNotes,
-      db.appSettings,
-      db.pilotRuns
-    ],
+    tables,
     async () => {
-      await db.courseProgress.clear()
-      await db.practiceAttempts.clear()
-      await db.examAttempts.clear()
-      await db.wrongQuestions.clear()
-      await db.bookmarks.clear()
-      await db.userNotes.clear()
-      await db.appSettings.clear()
-      await db.pilotRuns.clear()
+      for (const table of tables) await table.clear()
     }
   )
 }

@@ -1,11 +1,9 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import curriculumJson from '../../src/content/curriculum.json'
-import type { Curriculum, LessonMeta, ModuleMeta } from '../../src/types'
+import { curriculum } from '../../src/content/curriculum'
+import type { LessonMeta, ModuleMeta } from '../../src/types'
 import { createThemeBootScript } from './theme/theme-preference'
-
-const curriculum = curriculumJson as unknown as Curriculum
 
 const repoUrl = 'https://github.com/zhouminghan/learn-fde'
 const base = process.env.DOCS_BASE_PATH ?? '/learn-fde/'
