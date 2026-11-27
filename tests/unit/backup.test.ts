@@ -36,4 +36,32 @@ describe('parseBackup', () => {
     const result = parseBackup('{not json')
     expect(result.ok).toBe(false)
   })
+
+  it('兼容版本保留 pilotRuns 数据', () => {
+    const bundle = {
+      schema: 'learn-fde-backup',
+      version: BACKUP_VERSION,
+      appVersion: '0.1.0',
+      exportedAt: '2026-11-27',
+      data: {
+        pilotRuns: [
+          {
+            scenarioId: 'enterprise-ai-pilot',
+            status: 'finished',
+            completedTaskIds: ['t1-1'],
+            decisions: {},
+            deliverables: {},
+            scores: {},
+            risks: [],
+            criticals: [],
+            startedAt: '2026-11-27',
+            updatedAt: '2026-11-27'
+          }
+        ]
+      }
+    }
+    const result = parseBackup(exportToJson(bundle as never))
+    expect(result.ok).toBe(true)
+    if (result.ok) expect(result.bundle.data.pilotRuns?.length).toBe(1)
+  })
 })

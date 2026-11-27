@@ -1,7 +1,9 @@
+import type { PilotRunState } from './pilot'
+
 export type QuestionType = 'single' | 'multiple'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type QuestionStatus = 'draft' | 'review' | 'published' | 'retired'
-export type SourceType = 'knowledge_based' | 'official_doc' | 'original'
+export type SourceType = 'knowledge_based' | 'official_doc' | 'original' | 'simulation'
 
 export interface QuestionOption {
   id: string
@@ -23,13 +25,15 @@ export interface Question {
   sourceType: SourceType
   sourceUrls: string[]
   authorNote?: string
+  examEligible?: boolean
   status: QuestionStatus
   createdAt: string
   updatedAt: string
 }
 
-export type LessonSourceType = 'official' | 'supplementary'
+export type LessonSourceType = 'official' | 'supplementary' | 'anthropic'
 export type LessonStatus = 'draft' | 'published'
+export type LessonSourceAccess = 'public' | 'partner_only'
 
 export interface LessonMeta {
   id: string
@@ -44,6 +48,15 @@ export interface LessonMeta {
   lastVerifiedAt: string
   status: LessonStatus
   summary: string
+  sourceName?: string
+  officialCourseId?: string
+  sourceAccess?: LessonSourceAccess
+  sourceVerifiedAt?: string
+  learningObjectives?: string[]
+  prerequisites?: string[]
+  learningOutcomes?: string[]
+  relatedLessonIds?: string[]
+  contentStatus?: LessonStatus
 }
 
 export interface ModuleMeta {
@@ -201,5 +214,6 @@ export interface ExportBundle {
     bookmarks: Bookmark[]
     userNotes: UserNote[]
     appSettings: AppSettings[]
+    pilotRuns?: PilotRunState[]
   }
 }

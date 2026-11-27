@@ -7,7 +7,7 @@ export const APP_VERSION = '0.1.0'
 
 export async function createExportBundle(): Promise<ExportBundle> {
   const db = getDatabase()
-  const [courseProgress, practiceAttempts, examAttempts, wrongQuestions, bookmarks, userNotes, appSettings] =
+  const [courseProgress, practiceAttempts, examAttempts, wrongQuestions, bookmarks, userNotes, appSettings, pilotRuns] =
     await Promise.all([
       db.courseProgress.toArray(),
       db.practiceAttempts.toArray(),
@@ -15,7 +15,8 @@ export async function createExportBundle(): Promise<ExportBundle> {
       db.wrongQuestions.toArray(),
       db.bookmarks.toArray(),
       db.userNotes.toArray(),
-      db.appSettings.toArray()
+      db.appSettings.toArray(),
+      db.pilotRuns.toArray()
     ])
 
   return {
@@ -30,7 +31,8 @@ export async function createExportBundle(): Promise<ExportBundle> {
       wrongQuestions,
       bookmarks,
       userNotes,
-      appSettings
+      appSettings,
+      pilotRuns
     }
   }
 }
@@ -62,7 +64,8 @@ export async function importBundle(bundle: ExportBundle): Promise<void> {
       db.wrongQuestions,
       db.bookmarks,
       db.userNotes,
-      db.appSettings
+      db.appSettings,
+      db.pilotRuns
     ],
     async () => {
       await db.courseProgress.bulkPut(bundle.data.courseProgress ?? [])
@@ -72,6 +75,7 @@ export async function importBundle(bundle: ExportBundle): Promise<void> {
       await db.bookmarks.bulkPut(bundle.data.bookmarks ?? [])
       await db.userNotes.bulkPut(bundle.data.userNotes ?? [])
       await db.appSettings.bulkPut(bundle.data.appSettings ?? [])
+      await db.pilotRuns.bulkPut(bundle.data.pilotRuns ?? [])
     }
   )
 }
@@ -87,7 +91,8 @@ export async function clearAllData(): Promise<void> {
       db.wrongQuestions,
       db.bookmarks,
       db.userNotes,
-      db.appSettings
+      db.appSettings,
+      db.pilotRuns
     ],
     async () => {
       await db.courseProgress.clear()
@@ -97,6 +102,7 @@ export async function clearAllData(): Promise<void> {
       await db.bookmarks.clear()
       await db.userNotes.clear()
       await db.appSettings.clear()
+      await db.pilotRuns.clear()
     }
   )
 }

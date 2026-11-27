@@ -48,6 +48,7 @@ export default withMermaid(
         { text: '专项练习', link: '/practice/' },
         { text: '模拟考试', link: '/exam/' },
         { text: 'FDE 实验室', link: '/lab/' },
+        { text: '30 天 Pilot', link: '/pilot/' },
         { text: '题库浏览', link: '/questions/' },
         { text: '学习记录', link: '/records/' },
         { text: '资源中心', link: '/resources/' }
@@ -57,7 +58,8 @@ export default withMermaid(
         '/course/02-adp-capabilities/': courseSidebar,
         '/course/03-agent-development/': courseSidebar,
         '/course/04-evaluation-optimization/': courseSidebar,
-        '/course/supplementary/': courseSidebar
+        '/course/supplementary/': courseSidebar,
+        '/course/05-anthropic/': courseSidebar
       },
       socialLinks: [{ icon: 'github', link: repoUrl }],
       outline: { level: [2, 3], label: '本页目录' },

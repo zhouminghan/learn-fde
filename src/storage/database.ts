@@ -8,9 +8,10 @@ import type {
   UserNote,
   WrongQuestionRecord
 } from '@/types'
+import type { PilotRunState } from '@/types/pilot'
 
 export const DB_NAME = 'learn-fde'
-export const DB_VERSION = 1
+export const DB_VERSION = 2
 
 export class LearnFDEDatabase extends Dexie {
   courseProgress!: Table<CourseProgress, string>
@@ -20,10 +21,11 @@ export class LearnFDEDatabase extends Dexie {
   bookmarks!: Table<Bookmark, string>
   userNotes!: Table<UserNote, string>
   appSettings!: Table<AppSettings, string>
+  pilotRuns!: Table<PilotRunState, string>
 
   constructor() {
     super(DB_NAME)
-    this.version(DB_VERSION).stores({
+    this.version(1).stores({
       courseProgress: 'lessonId',
       practiceAttempts: 'id, startedAt',
       examAttempts: 'id, status, startedAt, submittedAt',
@@ -31,6 +33,16 @@ export class LearnFDEDatabase extends Dexie {
       bookmarks: 'id, kind, targetId',
       userNotes: 'id, lessonId',
       appSettings: 'key'
+    })
+    this.version(2).stores({
+      courseProgress: 'lessonId',
+      practiceAttempts: 'id, startedAt',
+      examAttempts: 'id, status, startedAt, submittedAt',
+      wrongQuestions: 'questionId, lastWrongAt',
+      bookmarks: 'id, kind, targetId',
+      userNotes: 'id, lessonId',
+      appSettings: 'key',
+      pilotRuns: 'scenarioId'
     })
   }
 }

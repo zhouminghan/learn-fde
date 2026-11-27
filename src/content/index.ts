@@ -6,6 +6,7 @@ import adpCapabilities from './questions/adp-capabilities.json'
 import agentDevelopment from './questions/agent-development.json'
 import evaluationOptimization from './questions/evaluation-optimization.json'
 import supplementary from './questions/supplementary.json'
+import anthropicCore from './questions/anthropic-core.json'
 
 export const curriculum = curriculumJson as unknown as Curriculum
 export const examBlueprint = blueprintJson as unknown as ExamBlueprint
@@ -15,7 +16,8 @@ export const questionFiles = {
   'adp-capabilities': adpCapabilities,
   'agent-development': agentDevelopment,
   'evaluation-optimization': evaluationOptimization,
-  supplementary
+  supplementary,
+  'anthropic-core': anthropicCore
 } as const
 
 export function loadAllQuestions(): Question[] {
@@ -24,7 +26,8 @@ export function loadAllQuestions(): Question[] {
     ...(adpCapabilities as unknown as Question[]),
     ...(agentDevelopment as unknown as Question[]),
     ...(evaluationOptimization as unknown as Question[]),
-    ...(supplementary as unknown as Question[])
+    ...(supplementary as unknown as Question[]),
+    ...(anthropicCore as unknown as Question[])
   ]
 }
 

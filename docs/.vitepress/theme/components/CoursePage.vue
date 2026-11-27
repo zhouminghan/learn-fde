@@ -14,27 +14,49 @@
       <div class="module__head">
         <h2 class="module__title">{{ m.title }}</h2>
         <span v-if="m.sourceType === 'supplementary'" class="tag tag--supp">补充学习</span>
+        <span v-else-if="m.sourceType === 'anthropic'" class="tag tag--anthropic">Anthropic 课程</span>
         <span v-else class="tag tag--official">官方课程</span>
       </div>
       <p class="module__desc">{{ m.description }}</p>
       <div class="lesson-grid">
-        <a
+        <div
           v-for="l in lessonsOf(m.id)"
           :key="l.id"
           class="lesson-card"
-          :href="withBase(l.path)"
         >
           <div class="lesson-card__top">
             <span class="lesson-card__id">{{ l.id }}</span>
             <span class="badge" :class="statusOf(l.id)">{{ statusLabel(l.id) }}</span>
           </div>
-          <p class="lesson-card__title">{{ l.title }}</p>
+          <a class="lesson-card__title" :href="withBase(l.path)">{{ l.title }}</a>
           <p class="lesson-card__summary">{{ l.summary }}</p>
+          <p v-if="l.learningObjectives?.length" class="lesson-card__objective">
+            <span class="lesson-card__label">目标</span>
+            {{ l.learningObjectives[0] }}
+          </p>
           <div class="lesson-card__meta">
             <span>{{ l.estimatedMinutes }} 分钟</span>
             <span>{{ domainTitles(l.domainIds) }}</span>
           </div>
-        </a>
+          <div v-if="l.prerequisites?.length" class="lesson-card__links">
+            <span class="lesson-card__label">前置</span>
+            <a
+              v-for="p in l.prerequisites"
+              :key="p"
+              class="lesson-card__link"
+              :href="withBase(pathOf(p))"
+            >{{ lessonTitle(p) }}</a>
+          </div>
+          <div v-if="l.relatedLessonIds?.length" class="lesson-card__links">
+            <span class="lesson-card__label">相关</span>
+            <a
+              v-for="r in l.relatedLessonIds"
+              :key="r"
+              class="lesson-card__link"
+              :href="withBase(pathOf(r))"
+            >{{ lessonTitle(r) }}</a>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -74,6 +96,14 @@ function domainTitles(ids: string[]) {
     .map((id) => curriculum.domains.find((d) => d.id === id)?.shortTitle)
     .filter(Boolean)
     .join(' · ')
+}
+
+function pathOf(id: string) {
+  return curriculum.lessons.find((l) => l.id === id)?.path ?? ''
+}
+
+function lessonTitle(id: string) {
+  return curriculum.lessons.find((l) => l.id === id)?.title ?? id
 }
 
 onMounted(async () => {
@@ -178,6 +208,11 @@ onMounted(async () => {
   background: var(--lf-yellow-soft);
 }
 
+.tag--anthropic {
+  color: var(--lf-blue);
+  background: var(--lf-blue-soft);
+}
+
 .lesson-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -221,14 +256,36 @@ onMounted(async () => {
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.lesson-card__title:hover {
+  color: var(--lf-link);
 }
 
 .lesson-card__summary {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   flex: 1;
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 1.6;
+}
+
+.lesson-card__objective {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lesson-card__label {
+  margin-right: 6px;
+  color: var(--lf-navy-text);
+  font-weight: 650;
 }
 
 .lesson-card__meta {
@@ -236,6 +293,26 @@ onMounted(async () => {
   justify-content: space-between;
   color: var(--vp-c-text-3);
   font-size: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--vp-c-divider);
+}
+
+.lesson-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.lesson-card__link {
+  color: var(--lf-link);
+  text-decoration: none;
+}
+
+.lesson-card__link:hover {
+  text-decoration: underline;
 }
 
 .badge {

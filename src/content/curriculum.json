@@ -2,45 +2,1019 @@
   "version": "2026-11-10",
   "lastVerifiedAt": "2026-11-10",
   "domains": [
-    { "id": "D1", "title": "AI 与生成式 AI 基础", "shortTitle": "AI 基础", "weightPercent": 10, "description": "人工智能、机器学习、大语言模型与智能体的基础概念。" },
-    { "id": "D2", "title": "ADP 产品定位与能力边界", "shortTitle": "ADP 定位", "weightPercent": 7, "description": "企业级智能体开发平台的产品定位、适用场景与能力边界。" },
-    { "id": "D3", "title": "ADP 核心功能与应用搭建", "shortTitle": "核心功能", "weightPercent": 22, "description": "应用、模型、角色指令、知识库、工具、连接器、Workflow 与 Multi-Agent。" },
-    { "id": "D4", "title": "场景理解与方案设计", "shortTitle": "方案设计", "weightPercent": 25, "description": "需求澄清、场景适配判断、技术选型、架构设计与验收标准。" },
-    { "id": "D5", "title": "行业解决方案与案例落地", "shortTitle": "行业方案", "weightPercent": 15, "description": "零售、金融、制造、教育、医疗等行业的共性需求与差异。" },
-    { "id": "D6", "title": "交付实施、评测与运维", "shortTitle": "交付评测", "weightPercent": 11, "description": "测试调试、发布、评测、监控、回滚与持续运营。" },
-    { "id": "D7", "title": "安全合规与责任 AI", "shortTitle": "安全合规", "weightPercent": 10, "description": "数据权限、隐私保护、内容安全、幻觉风险、审计与人工兜底。" }
+    {
+      "id": "D1",
+      "title": "AI 与生成式 AI 基础",
+      "shortTitle": "AI 基础",
+      "weightPercent": 10,
+      "description": "人工智能、机器学习、大语言模型与智能体的基础概念。"
+    },
+    {
+      "id": "D2",
+      "title": "ADP 产品定位与能力边界",
+      "shortTitle": "ADP 定位",
+      "weightPercent": 7,
+      "description": "企业级智能体开发平台的产品定位、适用场景与能力边界。"
+    },
+    {
+      "id": "D3",
+      "title": "ADP 核心功能与应用搭建",
+      "shortTitle": "核心功能",
+      "weightPercent": 22,
+      "description": "应用、模型、角色指令、知识库、工具、连接器、Workflow 与 Multi-Agent。"
+    },
+    {
+      "id": "D4",
+      "title": "场景理解与方案设计",
+      "shortTitle": "方案设计",
+      "weightPercent": 25,
+      "description": "需求澄清、场景适配判断、技术选型、架构设计与验收标准。"
+    },
+    {
+      "id": "D5",
+      "title": "行业解决方案与案例落地",
+      "shortTitle": "行业方案",
+      "weightPercent": 15,
+      "description": "零售、金融、制造、教育、医疗等行业的共性需求与差异。"
+    },
+    {
+      "id": "D6",
+      "title": "交付实施、评测与运维",
+      "shortTitle": "交付评测",
+      "weightPercent": 11,
+      "description": "测试调试、发布、评测、监控、回滚与持续运营。"
+    },
+    {
+      "id": "D7",
+      "title": "安全合规与责任 AI",
+      "shortTitle": "安全合规",
+      "weightPercent": 10,
+      "description": "数据权限、隐私保护、内容安全、幻觉风险、审计与人工兜底。"
+    }
   ],
   "modules": [
-    { "id": "module-1", "title": "第一部分：AI 和 Agent 基础", "order": 1, "sourceType": "official", "description": "建立人工智能、大语言模型与智能体的基础认知。" },
-    { "id": "module-2", "title": "第二部分：ADP 产品能力", "order": 2, "sourceType": "official", "description": "理解 ADP 的产品定位、核心能力与从开发到上线的完整流程。" },
-    { "id": "module-3", "title": "第三部分：使用 ADP 开发智能体", "order": 3, "sourceType": "official", "description": "掌握方案设计方法，并完成知识助手、工作流、Multi-Agent 等实战模式。" },
-    { "id": "module-4", "title": "第四部分：评测与优化智能体", "order": 4, "sourceType": "official", "description": "学习智能体调试、评测与 Prompt、RAG、Workflow、Multi-Agent 调优。" },
-    { "id": "module-5", "title": "补充训练专题", "order": 5, "sourceType": "supplementary", "description": "覆盖考试蓝图与实际交付能力的补充内容，不属于官方课程原章节。" }
+    {
+      "id": "module-1",
+      "title": "第一部分：AI 和 Agent 基础",
+      "order": 1,
+      "sourceType": "official",
+      "description": "建立人工智能、大语言模型与智能体的基础认知。"
+    },
+    {
+      "id": "module-2",
+      "title": "第二部分：ADP 产品能力",
+      "order": 2,
+      "sourceType": "official",
+      "description": "理解 ADP 的产品定位、核心能力与从开发到上线的完整流程。"
+    },
+    {
+      "id": "module-3",
+      "title": "第三部分：使用 ADP 开发智能体",
+      "order": 3,
+      "sourceType": "official",
+      "description": "掌握方案设计方法，并完成知识助手、工作流、Multi-Agent 等实战模式。"
+    },
+    {
+      "id": "module-4",
+      "title": "第四部分：评测与优化智能体",
+      "order": 4,
+      "sourceType": "official",
+      "description": "学习智能体调试、评测与 Prompt、RAG、Workflow、Multi-Agent 调优。"
+    },
+    {
+      "id": "module-5",
+      "title": "补充训练专题",
+      "order": 5,
+      "sourceType": "supplementary",
+      "description": "覆盖考试蓝图与实际交付能力的补充内容，不属于官方课程原章节。"
+    },
+    {
+      "id": "module-6",
+      "title": "第六部分：Anthropic 课程融合专题",
+      "order": 6,
+      "sourceType": "anthropic",
+      "description": "融合 Anthropic 官方 FDE 课程的通用知识与平台专项内容，与腾讯云 ADP 平台边界清晰区分。"
+    }
   ],
   "lessons": [
-    { "id": "1.1", "title": "AI 基础", "moduleId": "module-1", "order": 1, "path": "/course/01-ai-agent-basics/1-1", "domainIds": ["D1"], "estimatedMinutes": 20, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "人工智能、机器学习、深度学习与生成式 AI 的基本概念与边界。" },
-    { "id": "1.2", "title": "大语言模型的进化之路：从“会接龙”到“会做事”", "moduleId": "module-1", "order": 2, "path": "/course/01-ai-agent-basics/1-2", "domainIds": ["D1"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "Token、预训练、推理、上下文、工具调用，以及模型的能力与局限。" },
-    { "id": "1.3", "title": "智能体（Agent）基础", "moduleId": "module-1", "order": 3, "path": "/course/01-ai-agent-basics/1-3", "domainIds": ["D1"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "Agent 的定义、核心组成、感知与规划、工具执行、记忆、反馈与典型模式。" },
-    { "id": "2.1", "title": "ADP 是什么：企业级智能体开发平台", "moduleId": "module-2", "order": 4, "path": "/course/02-adp-capabilities/2-1", "domainIds": ["D2"], "estimatedMinutes": 20, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "产品定位、适用场景、平台能力边界和企业应用交付价值。" },
-    { "id": "2.2-A", "title": "基础能力：应用、模型、角色指令、变量与长期记忆", "moduleId": "module-2", "order": 5, "path": "/course/02-adp-capabilities/2-2-a", "domainIds": ["D3"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "应用创建、模型配置、角色指令、变量管理和记忆机制。" },
-    { "id": "2.2-B", "title": "知识与连接能力：知识库、工具、连接器与 Skills", "moduleId": "module-2", "order": 6, "path": "/course/02-adp-capabilities/2-2-b", "domainIds": ["D3"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "知识库、检索、工具调用、连接器、Skills 的用途和协作关系。" },
-    { "id": "2.2-C", "title": "任务执行与编排能力：Workflow、Multi-Agent 与 Claw", "moduleId": "module-2", "order": 7, "path": "/course/02-adp-capabilities/2-2-c", "domainIds": ["D3"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "工作流节点、流程控制、多 Agent 协作、Claw 模式及使用边界。" },
-    { "id": "2.3", "title": "从开发到上线：ADP 应用的完整使用流程", "moduleId": "module-2", "order": 8, "path": "/course/02-adp-capabilities/2-3", "domainIds": ["D6"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "需求确认、应用搭建、测试调试、发布、运行监控和迭代。" },
-    { "id": "3.1", "title": "方案设计方法", "moduleId": "module-3", "order": 9, "path": "/course/03-agent-development/3-1", "domainIds": ["D4"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "需求澄清、场景适配判断、技术选型、架构设计、风险和验收标准。" },
-    { "id": "3.2", "title": "标准模式实战：知识助手", "moduleId": "module-3", "order": 10, "path": "/course/03-agent-development/3-2", "domainIds": ["D3", "D4"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "文档准备、知识库配置、检索问答、提示词和效果验收。" },
-    { "id": "3.3", "title": "单工作流模式实战：客服助手", "moduleId": "module-3", "order": 11, "path": "/course/03-agent-development/3-3", "domainIds": ["D3", "D4"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "工作流拆解、节点设计、条件分支、异常路径和人工兜底。" },
-    { "id": "3.4", "title": "Multi-Agent 模式实战：内容创作助手", "moduleId": "module-3", "order": 12, "path": "/course/03-agent-development/3-4", "domainIds": ["D3", "D4"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "角色拆分、任务分配、协作协议、结果汇总和质量检查。" },
-    { "id": "3.5", "title": "Claw 模式实战", "moduleId": "module-3", "order": 13, "path": "/course/03-agent-development/3-5", "domainIds": ["D3", "D4"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "Claw 模式适用场景、配置流程、执行过程和风险控制。" },
-    { "id": "3.6", "title": "智能工作台实战", "moduleId": "module-3", "order": 14, "path": "/course/03-agent-development/3-6", "domainIds": ["D3"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "智能工作台能力、典型使用流程和业务价值。" },
-    { "id": "4.1", "title": "智能体调试与评测基础", "moduleId": "module-4", "order": 15, "path": "/course/04-evaluation-optimization/4-1", "domainIds": ["D6"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "测试集、评价指标、基准测试、错误分类和回归验证。" },
-    { "id": "4.2", "title": "Prompt 调优", "moduleId": "module-4", "order": 16, "path": "/course/04-evaluation-optimization/4-2", "domainIds": ["D6"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/edu/training/cert/detail?type=CFD"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "指令结构、上下文约束、示例、输出格式和迭代评估。" },
-    { "id": "4.3", "title": "知识库质量与 RAG 调优", "moduleId": "module-4", "order": 17, "path": "/course/04-evaluation-optimization/4-3", "domainIds": ["D6"], "estimatedMinutes": 30, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "数据清洗、切分、召回、重排、上下文构造和答案溯源。" },
-    { "id": "4.4", "title": "Workflow 调优", "moduleId": "module-4", "order": 18, "path": "/course/04-evaluation-optimization/4-4", "domainIds": ["D6"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "节点设计、流程效率、异常处理、条件路由和可观测性。" },
-    { "id": "4.5", "title": "Multi-Agent 调优", "moduleId": "module-4", "order": 19, "path": "/course/04-evaluation-optimization/4-5", "domainIds": ["D6"], "estimatedMinutes": 25, "sourceType": "official", "sourceUrls": ["https://cloud.tencent.com/document/product/1759"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "角色边界、协同方式、通信成本、冲突处理和终止条件。" },
-    { "id": "S1", "title": "客户场景理解与需求分析", "moduleId": "module-5", "order": 20, "path": "/course/supplementary/s1", "domainIds": ["D4"], "estimatedMinutes": 30, "sourceType": "supplementary", "sourceUrls": ["https://adp.tencent.com/zh/blog/adp-fde-certification-guide"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "业务目标、用户角色、现状流程、痛点、约束、成功指标和需求优先级。" },
-    { "id": "S2", "title": "行业解决方案与案例落地", "moduleId": "module-5", "order": 21, "path": "/course/supplementary/s2", "domainIds": ["D5"], "estimatedMinutes": 30, "sourceType": "supplementary", "sourceUrls": ["https://adp.tencent.com/zh/blog/adp-fde-certification-guide"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "零售、金融、制造、教育、医疗等场景的共性需求和差异。" },
-    { "id": "S3", "title": "项目交付与运维", "moduleId": "module-5", "order": 22, "path": "/course/supplementary/s3", "domainIds": ["D6"], "estimatedMinutes": 30, "sourceType": "supplementary", "sourceUrls": ["https://adp.tencent.com/zh/blog/adp-fde-certification-guide"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "项目计划、数据准备、系统集成、联调验收、上线回滚、监控告警和持续运营。" },
-    { "id": "S4", "title": "安全合规与责任 AI", "moduleId": "module-5", "order": 23, "path": "/course/supplementary/s4", "domainIds": ["D7"], "estimatedMinutes": 30, "sourceType": "supplementary", "sourceUrls": ["https://adp.tencent.com/zh/blog/adp-fde-certification-guide"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "数据权限、隐私保护、越权访问、内容安全、幻觉风险、审计和人工兜底。" },
-    { "id": "S5", "title": "FDE 项目沟通与方案表达", "moduleId": "module-5", "order": 24, "path": "/course/supplementary/s5", "domainIds": ["D4"], "estimatedMinutes": 25, "sourceType": "supplementary", "sourceUrls": ["https://adp.tencent.com/zh/blog/adp-fde-certification-guide"], "lastVerifiedAt": "2026-11-10", "status": "published", "summary": "需求复述、方案取舍、风险说明、验收口径和客户沟通。" }
+    {
+      "id": "1.1",
+      "title": "AI 基础",
+      "moduleId": "module-1",
+      "order": 1,
+      "path": "/course/01-ai-agent-basics/1-1",
+      "domainIds": [
+        "D1"
+      ],
+      "estimatedMinutes": 20,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "人工智能、机器学习、深度学习与生成式 AI 的基本概念与边界。",
+      "learningObjectives": [
+        "解释人工智能、机器学习、深度学习和生成式 AI 之间的关系与边界。",
+        "区分监督学习、无监督学习与强化学习的基本思路。",
+        "说明生成式 AI 的典型能力与主要局限。"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "1.2",
+      "title": "大语言模型的进化之路：从“会接龙”到“会做事”",
+      "moduleId": "module-1",
+      "order": 2,
+      "path": "/course/01-ai-agent-basics/1-2",
+      "domainIds": [
+        "D1"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "Token、预训练、推理、上下文、工具调用，以及模型的能力与局限。",
+      "learningObjectives": [
+        "解释 Token、预训练、推理与上下文窗口的含义。",
+        "说明大语言模型如何从“预测下一个词”发展到能够调用工具完成任务。",
+        "识别模型的能力边界与常见失败模式。"
+      ],
+      "prerequisites": [
+        "1.1"
+      ],
+      "relatedLessonIds": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "智能体（Agent）基础",
+      "moduleId": "module-1",
+      "order": 3,
+      "path": "/course/01-ai-agent-basics/1-3",
+      "domainIds": [
+        "D1"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "Agent 的定义、核心组成、感知与规划、工具执行、记忆、反馈与典型模式。",
+      "learningObjectives": [
+        "定义智能体并列举其核心组成。",
+        "说明感知、规划、执行与反馈的基本循环。",
+        "识别典型 Agent 模式与适用场景。"
+      ],
+      "prerequisites": [
+        "1.2"
+      ],
+      "relatedLessonIds": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "2.1",
+      "title": "ADP 是什么：企业级智能体开发平台",
+      "moduleId": "module-2",
+      "order": 4,
+      "path": "/course/02-adp-capabilities/2-1",
+      "domainIds": [
+        "D2"
+      ],
+      "estimatedMinutes": 20,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "产品定位、适用场景、平台能力边界和企业应用交付价值。",
+      "learningObjectives": [
+        "说明 ADP 的产品定位与适用场景。",
+        "解释其能力边界与企业交付价值。",
+        "判断一个业务问题是否适合用 ADP 类平台解决。"
+      ],
+      "prerequisites": [
+        "1.3"
+      ],
+      "relatedLessonIds": [
+        "A3"
+      ]
+    },
+    {
+      "id": "2.2-A",
+      "title": "基础能力：应用、模型、角色指令、变量与长期记忆",
+      "moduleId": "module-2",
+      "order": 5,
+      "path": "/course/02-adp-capabilities/2-2-a",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "应用创建、模型配置、角色指令、变量管理和记忆机制。",
+      "learningObjectives": [
+        "描述创建一个智能体应用所需的基础配置。",
+        "区分角色指令、变量与长期记忆的作用。",
+        "说明模型配置对应用行为的影响。"
+      ],
+      "prerequisites": [
+        "2.1"
+      ],
+      "relatedLessonIds": [
+        "A2"
+      ]
+    },
+    {
+      "id": "2.2-B",
+      "title": "知识与连接能力：知识库、工具、连接器与 Skills",
+      "moduleId": "module-2",
+      "order": 6,
+      "path": "/course/02-adp-capabilities/2-2-b",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "知识库、检索、工具调用、连接器、Skills 的用途和协作关系。",
+      "learningObjectives": [
+        "说明知识库在智能体中的作用。",
+        "区分工具与连接器。",
+        "解释 Skills 的用途及其与知识库、工具的协作关系。"
+      ],
+      "prerequisites": [
+        "2.2-A"
+      ],
+      "relatedLessonIds": [
+        "A5"
+      ]
+    },
+    {
+      "id": "2.2-C",
+      "title": "任务执行与编排能力：Workflow、Multi-Agent 与 Claw",
+      "moduleId": "module-2",
+      "order": 7,
+      "path": "/course/02-adp-capabilities/2-2-c",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "工作流节点、流程控制、多 Agent 协作、Claw 模式及使用边界。",
+      "learningObjectives": [
+        "说明 Workflow 的节点与流程控制。",
+        "解释 Multi-Agent 的协作方式。",
+        "说明 Claw 模式的特点与使用边界。"
+      ],
+      "prerequisites": [
+        "2.2-B"
+      ],
+      "relatedLessonIds": [
+        "A3"
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "从开发到上线：ADP 应用的完整使用流程",
+      "moduleId": "module-2",
+      "order": 8,
+      "path": "/course/02-adp-capabilities/2-3",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "需求确认、应用搭建、测试调试、发布、运行监控和迭代。",
+      "learningObjectives": [
+        "描述从需求确认到上线的完整流程。",
+        "说明测试调试、发布、监控与迭代的要点。",
+        "解释上线后回滚与持续运营的作用。"
+      ],
+      "prerequisites": [
+        "2.2-C"
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "方案设计方法",
+      "moduleId": "module-3",
+      "order": 9,
+      "path": "/course/03-agent-development/3-1",
+      "domainIds": [
+        "D4"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "需求澄清、场景适配判断、技术选型、架构设计、风险和验收标准。",
+      "learningObjectives": [
+        "按结构化的方法澄清需求。",
+        "判断场景适配并完成技术选型与架构设计。",
+        "制定可量化验收标准与风险应对。"
+      ],
+      "prerequisites": [
+        "2.3"
+      ],
+      "relatedLessonIds": [
+        "A2",
+        "A6"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "标准模式实战：知识助手",
+      "moduleId": "module-3",
+      "order": 10,
+      "path": "/course/03-agent-development/3-2",
+      "domainIds": [
+        "D3",
+        "D4"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "文档准备、知识库配置、检索问答、提示词和效果验收。",
+      "learningObjectives": [
+        "说明知识助手的标准搭建流程。",
+        "完成文档准备、知识库配置与检索问答。",
+        "制定知识助手的效果验收方法。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "单工作流模式实战：客服助手",
+      "moduleId": "module-3",
+      "order": 11,
+      "path": "/course/03-agent-development/3-3",
+      "domainIds": [
+        "D3",
+        "D4"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "工作流拆解、节点设计、条件分支、异常路径和人工兜底。",
+      "learningObjectives": [
+        "把客服诉求拆解为工作流节点。",
+        "设计条件分支、异常路径与人工兜底。",
+        "验证客服工作流的完整性与可观测性。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Multi-Agent 模式实战：内容创作助手",
+      "moduleId": "module-3",
+      "order": 12,
+      "path": "/course/03-agent-development/3-4",
+      "domainIds": [
+        "D3",
+        "D4"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "角色拆分、任务分配、协作协议、结果汇总和质量检查。",
+      "learningObjectives": [
+        "按角色拆分内容创作任务。",
+        "定义协作协议与结果汇总方式。",
+        "设计质量检查与终止条件。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Claw 模式实战",
+      "moduleId": "module-3",
+      "order": 13,
+      "path": "/course/03-agent-development/3-5",
+      "domainIds": [
+        "D3",
+        "D4"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "Claw 模式适用场景、配置流程、执行过程和风险控制。",
+      "learningObjectives": [
+        "识别 Claw 模式的适用场景。",
+        "说明配置流程与执行过程。",
+        "制定风险控制措施。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "3.6",
+      "title": "智能工作台实战",
+      "moduleId": "module-3",
+      "order": 14,
+      "path": "/course/03-agent-development/3-6",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "智能工作台能力、典型使用流程和业务价值。",
+      "learningObjectives": [
+        "说明智能工作台的典型能力与价值。",
+        "描述其使用流程。",
+        "判断哪些团队协作场景适合智能工作台。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "智能体调试与评测基础",
+      "moduleId": "module-4",
+      "order": 15,
+      "path": "/course/04-evaluation-optimization/4-1",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "测试集、评价指标、基准测试、错误分类和回归验证。",
+      "learningObjectives": [
+        "说明测试集与评价指标的作用。",
+        "区分常见评价指标。",
+        "建立错误分类与回归验证机制。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ],
+      "relatedLessonIds": [
+        "A6"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Prompt 调优",
+      "moduleId": "module-4",
+      "order": 16,
+      "path": "/course/04-evaluation-optimization/4-2",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/edu/training/cert/detail?type=CFD"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "指令结构、上下文约束、示例、输出格式和迭代评估。",
+      "learningObjectives": [
+        "说明一份良好 Prompt 的要素。",
+        "使用示例与输出格式约束模型。",
+        "建立迭代评估的调优方法。"
+      ],
+      "prerequisites": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "知识库质量与 RAG 调优",
+      "moduleId": "module-4",
+      "order": 17,
+      "path": "/course/04-evaluation-optimization/4-3",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "数据清洗、切分、召回、重排、上下文构造和答案溯源。",
+      "learningObjectives": [
+        "说明知识库数据清洗与切分的要点。",
+        "解释召回、重排与上下文构造。",
+        "建立答案溯源与质量迭代机制。"
+      ],
+      "prerequisites": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Workflow 调优",
+      "moduleId": "module-4",
+      "order": 18,
+      "path": "/course/04-evaluation-optimization/4-4",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "节点设计、流程效率、异常处理、条件路由和可观测性。",
+      "learningObjectives": [
+        "识别工作流节点设计的问题。",
+        "优化流程效率与异常处理。",
+        "利用可观测性定位瓶颈。"
+      ],
+      "prerequisites": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "Multi-Agent 调优",
+      "moduleId": "module-4",
+      "order": 19,
+      "path": "/course/04-evaluation-optimization/4-5",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "official",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1759"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "角色边界、协同方式、通信成本、冲突处理和终止条件。",
+      "learningObjectives": [
+        "识别角色边界与协同方式的问题。",
+        "控制通信成本与冲突处理。",
+        "设置清晰的终止条件与结果验证。"
+      ],
+      "prerequisites": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "S1",
+      "title": "客户场景理解与需求分析",
+      "moduleId": "module-5",
+      "order": 20,
+      "path": "/course/supplementary/s1",
+      "domainIds": [
+        "D4"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "supplementary",
+      "sourceUrls": [
+        "https://adp.tencent.com/zh/blog/adp-fde-certification-guide"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "业务目标、用户角色、现状流程、痛点、约束、成功指标和需求优先级。",
+      "learningObjectives": [
+        "系统收集业务目标、用户角色、现状流程与核心痛点。",
+        "识别约束条件与成功指标。",
+        "对多个需求进行优先级排序。"
+      ],
+      "prerequisites": [
+        "3.1"
+      ],
+      "relatedLessonIds": [
+        "A7"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "行业解决方案与案例落地",
+      "moduleId": "module-5",
+      "order": 21,
+      "path": "/course/supplementary/s2",
+      "domainIds": [
+        "D5"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "supplementary",
+      "sourceUrls": [
+        "https://adp.tencent.com/zh/blog/adp-fde-certification-guide"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "零售、金融、制造、教育、医疗等场景的共性需求和差异。",
+      "learningObjectives": [
+        "说明零售、金融、制造、教育、医疗等行业的共性需求与差异。",
+        "理解行业方案落地的共性步骤。",
+        "将案例方法迁移到新行业时正确适配。"
+      ],
+      "prerequisites": [
+        "S1"
+      ],
+      "relatedLessonIds": [
+        "A7"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "项目交付与运维",
+      "moduleId": "module-5",
+      "order": 22,
+      "path": "/course/supplementary/s3",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "supplementary",
+      "sourceUrls": [
+        "https://adp.tencent.com/zh/blog/adp-fde-certification-guide"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "项目计划、数据准备、系统集成、联调验收、上线回滚、监控告警和持续运营。",
+      "learningObjectives": [
+        "说明项目计划、数据准备与系统集成。",
+        "掌握联调验收、上线回滚与监控告警。",
+        "建立持续运营与迭代机制。"
+      ],
+      "prerequisites": [
+        "S1"
+      ],
+      "relatedLessonIds": [
+        "A6"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "安全合规与责任 AI",
+      "moduleId": "module-5",
+      "order": 23,
+      "path": "/course/supplementary/s4",
+      "domainIds": [
+        "D7"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "supplementary",
+      "sourceUrls": [
+        "https://adp.tencent.com/zh/blog/adp-fde-certification-guide"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "数据权限、隐私保护、越权访问、内容安全、幻觉风险、审计和人工兜底。",
+      "learningObjectives": [
+        "说明数据权限、隐私保护与越权访问的防控。",
+        "解释内容安全、幻觉风险与审计。",
+        "理解责任 AI 的核心原则。"
+      ],
+      "prerequisites": [
+        "S1"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "FDE 项目沟通与方案表达",
+      "moduleId": "module-5",
+      "order": 24,
+      "path": "/course/supplementary/s5",
+      "domainIds": [
+        "D4"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "supplementary",
+      "sourceUrls": [
+        "https://adp.tencent.com/zh/blog/adp-fde-certification-guide"
+      ],
+      "lastVerifiedAt": "2026-11-10",
+      "status": "published",
+      "summary": "需求复述、方案取舍、风险说明、验收口径和客户沟通。",
+      "learningObjectives": [
+        "复述客户需求并确认理解一致。",
+        "表达方案取舍与风险。",
+        "明确验收口径与沟通方式。"
+      ],
+      "prerequisites": [
+        "S1"
+      ],
+      "relatedLessonIds": [
+        "A7"
+      ]
+    },
+    {
+      "id": "A1",
+      "title": "AI 能力边界与局限",
+      "moduleId": "module-6",
+      "order": 25,
+      "path": "/course/05-anthropic/a1",
+      "domainIds": [
+        "D1"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic FDE 课程",
+      "officialCourseId": "AI Capabilities and Limitations",
+      "sourceAccess": "public",
+      "sourceUrls": [
+        "https://academy.claude.com/",
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "大模型的能力边界、幻觉、上下文限制与任务适配判断。",
+      "learningObjectives": [
+        "建立 LLM 能力与局限的准确心智模型",
+        "识别幻觉与上下文限制的风险场景"
+      ],
+      "prerequisites": [
+        "1.1",
+        "1.2"
+      ],
+      "learningOutcomes": [
+        "能根据任务特征判断是否适合大模型",
+        "能为高风险任务设计兜底方案"
+      ],
+      "relatedLessonIds": [
+        "1.2",
+        "A2"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Claude 模型选型方法",
+      "moduleId": "module-6",
+      "order": 26,
+      "path": "/course/05-anthropic/a2",
+      "domainIds": [
+        "D1",
+        "D4"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic FDE 课程",
+      "officialCourseId": "Choosing the Right Claude Model",
+      "sourceAccess": "public",
+      "sourceUrls": [
+        "https://academy.claude.com/",
+        "https://platform.claude.com/docs"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "按复杂度、延迟、成本、上下文与可靠性选择模型的通用方法。",
+      "learningObjectives": [
+        "掌握模型选型的多维权衡方法"
+      ],
+      "prerequisites": [
+        "1.2",
+        "3.1"
+      ],
+      "learningOutcomes": [
+        "能为给定任务给出模型选型建议并说明理由"
+      ],
+      "relatedLessonIds": [
+        "2.2-A",
+        "3.1"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Claude Platform 平台能力",
+      "moduleId": "module-6",
+      "order": 27,
+      "path": "/course/05-anthropic/a3",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic 官方文档",
+      "officialCourseId": "Claude Platform 101",
+      "sourceAccess": "public",
+      "sourceUrls": [
+        "https://platform.claude.com/docs",
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "Claude Platform 的 API、agent loop、工具、权限与 managed agents，与腾讯云 ADP 明确区分。",
+      "learningObjectives": [
+        "理解 Claude Platform 的核心构建原语"
+      ],
+      "prerequisites": [
+        "2.1",
+        "2.2-A"
+      ],
+      "learningOutcomes": [
+        "能区分 Claude Platform 与 ADP 的平台边界"
+      ],
+      "relatedLessonIds": [
+        "2.1",
+        "2.2-C"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Claude Code 开发实践",
+      "moduleId": "module-6",
+      "order": 28,
+      "path": "/course/05-anthropic/a4",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic 官方文档",
+      "officialCourseId": "Claude Code 101 / Claude Code in Action",
+      "sourceAccess": "public",
+      "sourceUrls": [
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "用 Claude Code 进行对话驱动开发与长会话任务编排。",
+      "learningObjectives": [
+        "理解 Claude Code 的日常开发用法"
+      ],
+      "prerequisites": [
+        "1.3"
+      ],
+      "learningOutcomes": [
+        "能规划并校验一个 Claude Code 驱动的开发任务"
+      ],
+      "relatedLessonIds": [
+        "A3"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "MCP 与 Agent Skills",
+      "moduleId": "module-6",
+      "order": 29,
+      "path": "/course/05-anthropic/a5",
+      "domainIds": [
+        "D3"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic 官方文档",
+      "officialCourseId": "Introduction to Model Context Protocol / Introduction to Agent Skills",
+      "sourceAccess": "public",
+      "sourceUrls": [
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "MCP 与 Skills 的定位、边界、安全与集成案例。",
+      "learningObjectives": [
+        "区分 MCP、Tools、Skills 的定位"
+      ],
+      "prerequisites": [
+        "2.2-B"
+      ],
+      "learningOutcomes": [
+        "能为场景选择 MCP 或 Skills 并说明理由"
+      ],
+      "relatedLessonIds": [
+        "2.2-B"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "企业交付方法论",
+      "moduleId": "module-6",
+      "order": 30,
+      "path": "/course/05-anthropic/a6",
+      "domainIds": [
+        "D6"
+      ],
+      "estimatedMinutes": 30,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic FDE 课程",
+      "officialCourseId": "Delivery Methodology",
+      "sourceAccess": "partner_only",
+      "sourceUrls": [
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "Pilot 先行、30 天激活节奏与分阶段验收的交付方法。",
+      "learningObjectives": [
+        "掌握 Pilot 先行的交付节奏"
+      ],
+      "prerequisites": [
+        "S3"
+      ],
+      "learningOutcomes": [
+        "能为企业 Pilot 制定阶段计划"
+      ],
+      "relatedLessonIds": [
+        "S3"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "企业规模化推广",
+      "moduleId": "module-6",
+      "order": 31,
+      "path": "/course/05-anthropic/a7",
+      "domainIds": [
+        "D4",
+        "D5"
+      ],
+      "estimatedMinutes": 25,
+      "sourceType": "anthropic",
+      "sourceName": "Anthropic FDE 课程",
+      "officialCourseId": "Driving Enterprise Adoption of Claude",
+      "sourceAccess": "partner_only",
+      "sourceUrls": [
+        "https://docs.anthropic.com/"
+      ],
+      "sourceVerifiedAt": "2026-11-27",
+      "lastVerifiedAt": "2026-11-27",
+      "status": "published",
+      "summary": "组织变革、价值衡量与推广计划的规模化方法。",
+      "learningObjectives": [
+        "理解企业采纳的推广与价值衡量"
+      ],
+      "prerequisites": [
+        "S1",
+        "A6"
+      ],
+      "learningOutcomes": [
+        "能制定企业推广计划"
+      ],
+      "relatedLessonIds": [
+        "S1",
+        "S5",
+        "A6"
+      ]
+    }
   ]
 }

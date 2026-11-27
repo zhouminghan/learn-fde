@@ -71,10 +71,12 @@ Learning FDE 把这三件事收拢到一个学习闭环里：
 
 - **结构化课程**：覆盖官方四大模块与补充专题，包含学习目标、知识讲解、架构图、流程图、业务案例、误区与自测题。
 - **FDE 实验室**：以企业 IT 服务台智能助手为案例，逐步模拟 Agent 的意图识别、知识检索、工具调用、Workflow、人工审批与评测。
+- **30 天 Enterprise AI Pilot**：以「北辰智造」为模拟客户，按 8 个阶段完整演练需求发现、业务分析、价值衡量、试点规划、技术方案、开发评测、客户交付与验收推广，并支持决策记录、自动保存、进度恢复与 100 分制评分。
 - **专项练习**：按知识域、章节、题型和难度筛选，答题后即时查看解析。
 - **模拟考试**：按官方公开蓝图组卷（60 题 / 单选 40 / 多选 20 / 90 分钟 / 100 分 / 70 分合格），支持倒计时、答题卡、标记、刷新恢复、自动交卷与知识域报告。
 - **题库浏览**：搜索、筛选、收藏、查看解析与加入错题本。
 - **学习记录**：课程进度、练习与考试记录、错题、收藏，以及本地 JSON 导出/导入。
+- **Anthropic 课程融合**：将 Anthropic 官方 FDE 课程的通用知识与平台专项内容与腾讯云 ADP 体系融合，课程调研、映射与来源登记见 `docs/course/anthropic/` 与 `docs/course/integration/`。
 
 所有学习数据仅保存在当前浏览器（IndexedDB），不会上传到任何服务器。
 
@@ -96,6 +98,8 @@ Learning FDE 把这三件事收拢到一个学习闭环里：
 - 生成最终执行报告，区分“批准”与“拒绝”两种结果。
 
 案例企业、人员、知识文档与工单数据均为虚构演示数据；执行过程为本地模拟，不调用真实 LLM、向量数据库或企业系统。
+
+`/pilot/` 提供「30-Day Enterprise AI Pilot」综合实验，学员扮演 FDE 独立完成一个企业 AI 项目，从需求发现到验收推广全程决策，进度自动保存在浏览器本地，可中断后恢复。
 
 ## 学习路径
 
@@ -161,6 +165,18 @@ Learning FDE 把这三件事收拢到一个学习闭环里：
 | S3 | 项目交付与运维 | [s3.md](docs/course/supplementary/s3.md) |
 | S4 | 安全合规与责任 AI | [s4.md](docs/course/supplementary/s4.md) |
 | S5 | FDE 项目沟通与方案表达 | [s5.md](docs/course/supplementary/s5.md) |
+
+### 第六部分：Anthropic 课程融合专题
+
+| 编号 | 章节 | 链接 |
+|---|---|---|
+| A1 | AI 能力边界与局限 | [a1.md](docs/course/05-anthropic/a1.md) |
+| A2 | Claude 模型选型方法 | [a2.md](docs/course/05-anthropic/a2.md) |
+| A3 | Claude Platform 平台能力 | [a3.md](docs/course/05-anthropic/a3.md) |
+| A4 | Claude Code 开发实践 | [a4.md](docs/course/05-anthropic/a4.md) |
+| A5 | MCP 与 Agent Skills | [a5.md](docs/course/05-anthropic/a5.md) |
+| A6 | 企业交付方法论 | [a6.md](docs/course/05-anthropic/a6.md) |
+| A7 | 企业规模化推广 | [a7.md](docs/course/05-anthropic/a7.md) |
 
 ## 快速开始
 

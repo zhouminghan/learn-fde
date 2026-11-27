@@ -46,7 +46,11 @@ function poolOf(
   type: QuestionType
 ): Question[] {
   return questions.filter(
-    (q) => q.domainId === domainId && q.type === type && q.status === 'published'
+    (q) =>
+      q.domainId === domainId &&
+      q.type === type &&
+      q.status === 'published' &&
+      q.examEligible !== false
   )
 }
 

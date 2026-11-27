@@ -129,7 +129,13 @@ function difficultyLabel(d: Difficulty) {
 }
 
 function sourceLabel(s: SourceType) {
-  return s === 'original' ? '原创练习' : s === 'official_doc' ? '官方文档' : '基于官方知识点'
+  return s === 'original'
+    ? '原创练习'
+    : s === 'official_doc'
+      ? '官方公开资料'
+      : s === 'simulation'
+        ? '模拟情景'
+        : '基于官方知识点'
 }
 
 function scoreLabel(q: Question) {

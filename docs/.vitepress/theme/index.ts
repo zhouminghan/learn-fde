@@ -13,6 +13,7 @@ import QuestionsPage from './components/QuestionsPage.vue'
 import RecordsPage from './components/RecordsPage.vue'
 import ResourcesPage from './components/ResourcesPage.vue'
 import LabPage from './components/LabPage.vue'
+import PilotPage from './components/PilotPage.vue'
 import DiagramFrame from './components/visual/DiagramFrame.vue'
 import MermaidDiagram from './components/visual/MermaidDiagram.vue'
 import ArchitectureDiagram from './components/visual/ArchitectureDiagram.vue'
@@ -34,6 +35,7 @@ const components: Record<string, Component> = {
   RecordsPage,
   ResourcesPage,
   LabPage,
+  PilotPage,
   DiagramFrame,
   MermaidDiagram,
   ArchitectureDiagram,

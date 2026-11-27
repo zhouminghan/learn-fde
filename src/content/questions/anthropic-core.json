@@ -1,0 +1,915 @@
+[
+  {
+    "id": "ANTH-A1-1",
+    "domainId": "D1",
+    "lessonIds": [
+      "A1"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "大语言模型生成看似合理但与事实不符的内容，这种现象通常称为什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "幻觉（hallucination）"
+      },
+      {
+        "id": "B",
+        "text": "过拟合（overfitting）"
+      },
+      {
+        "id": "C",
+        "text": "欠拟合（underfitting）"
+      },
+      {
+        "id": "D",
+        "text": "梯度消失（vanishing gradient）"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "模型生成无事实依据但看似合理的内容称为幻觉。过拟合与欠拟合是机器学习训练概念，梯度消失是神经网络训练问题，均与题干无关。",
+    "tags": [
+      "AI 能力边界",
+      "幻觉"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/",
+      "https://academy.claude.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开课程主题与文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A1-2",
+    "domainId": "D1",
+    "lessonIds": [
+      "A1"
+    ],
+    "type": "single",
+    "difficulty": "easy",
+    "stem": "关于大模型的上下文窗口（context window），下列哪一项说法最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型单次能处理的 token 总量有限，超出部分可能被截断或遗忘"
+      },
+      {
+        "id": "B",
+        "text": "上下文窗口无限大，永不截断"
+      },
+      {
+        "id": "C",
+        "text": "上下文窗口只影响图片，不影响文本"
+      },
+      {
+        "id": "D",
+        "text": "上下文窗口越大，模型越不需要任何兜底机制"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "上下文窗口决定模型单次可处理的 token 总量，超出部分会被截断或无法稳定保持，因此长任务需要分段、检索或摘要策略。",
+    "tags": [
+      "AI 能力边界",
+      "上下文窗口"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开课程主题整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A1-3",
+    "domainId": "D1",
+    "lessonIds": [
+      "A1"
+    ],
+    "type": "multiple",
+    "difficulty": "medium",
+    "stem": "判断一个业务任务是否适合交给大模型完成，下列哪些是合理的评估维度？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "是否有可核验的数据支撑"
+      },
+      {
+        "id": "B",
+        "text": "错误输出的代价是否可接受"
+      },
+      {
+        "id": "C",
+        "text": "是否有客观标准判断对错"
+      },
+      {
+        "id": "D",
+        "text": "是否安排人工复核或规则拦截作为兜底"
+      }
+    ],
+    "answerIds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "任务适配可从数据支撑、容错可控、可验证、有兜底四个维度评估，四个维度越齐全任务越稳妥。",
+    "tags": [
+      "AI 能力边界",
+      "任务适配"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "SIMULATION：基于公开方法论构建的情景判断题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A1-4",
+    "domainId": "D1",
+    "lessonIds": [
+      "A1"
+    ],
+    "type": "single",
+    "difficulty": "hard",
+    "stem": "某企业希望用模型自动判断「某批次物料是否合格」，但模型训练数据中从未包含该企业的物料规格。最稳妥的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "让模型凭记忆直接判断，并相信其结论"
+      },
+      {
+        "id": "B",
+        "text": "把物料规格与检测记录放入知识库，让模型基于检索结果判断并强制溯源"
+      },
+      {
+        "id": "C",
+        "text": "完全不用模型，改为人工逐条核对"
+      },
+      {
+        "id": "D",
+        "text": "只增大模型规模，不需要额外数据"
+      }
+    ],
+    "answerIds": [
+      "B"
+    ],
+    "explanation": "企业内部规格不在模型训练数据中，直接凭记忆会引发幻觉。正确做法是提供可核验的检索依据并强制溯源；完全人工虽稳妥但失去自动化价值。",
+    "tags": [
+      "AI 能力边界",
+      "RAG"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "SIMULATION：基于公开方法论构建的情景判断题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A2-1",
+    "domainId": "D4",
+    "lessonIds": [
+      "A2"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "模型选型时，最核心的权衡关系是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能力上限与成本、延迟、可靠性之间的平衡"
+      },
+      {
+        "id": "B",
+        "text": "模型参数数量与训练数据量的比例"
+      },
+      {
+        "id": "C",
+        "text": "GPU 品牌与显存大小的关系"
+      },
+      {
+        "id": "D",
+        "text": "API 域名与响应状态码的关系"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "模型选型是工程决策，核心是在能力上限与成本、延迟、可靠性之间找平衡，没有绝对最好的模型。",
+    "tags": [
+      "模型选型"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://platform.claude.com/docs",
+      "https://academy.claude.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开课程主题整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A2-2",
+    "domainId": "D4",
+    "lessonIds": [
+      "A2"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "客服机器人需要同时处理「高频简单查询」和「低频复杂投诉」。最合理的模型策略是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "统一使用最强模型处理所有请求"
+      },
+      {
+        "id": "B",
+        "text": "按意图路由：简单意图用轻量模型，复杂意图升级到高能力模型"
+      },
+      {
+        "id": "C",
+        "text": "统一使用最便宜模型，不考虑任务复杂度"
+      },
+      {
+        "id": "D",
+        "text": "随机选择模型以平衡负载"
+      }
+    ],
+    "answerIds": [
+      "B"
+    ],
+    "explanation": "按意图路由可兼顾体验与成本：简单高频任务用轻量模型，复杂低频任务升级到高能力模型。",
+    "tags": [
+      "模型选型",
+      "路由"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://platform.claude.com/docs"
+    ],
+    "authorNote": "SIMULATION：基于公开选型方法论构建的情景题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A2-3",
+    "domainId": "D1",
+    "lessonIds": [
+      "A2"
+    ],
+    "type": "multiple",
+    "difficulty": "easy",
+    "stem": "下列哪些属于模型选型时应考虑的维度？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "任务复杂度"
+      },
+      {
+        "id": "B",
+        "text": "响应延迟"
+      },
+      {
+        "id": "C",
+        "text": "单次调用成本"
+      },
+      {
+        "id": "D",
+        "text": "上下文窗口大小"
+      }
+    ],
+    "answerIds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "任务复杂度、延迟、成本、上下文窗口以及推理能力、可靠性都是选型维度。",
+    "tags": [
+      "模型选型"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://academy.claude.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开课程主题整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A3-1",
+    "domainId": "D3",
+    "lessonIds": [
+      "A3"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "agent loop（智能体循环）描述的是哪一种工作方式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型「思考 → 调用工具 → 观察结果」的迭代循环"
+      },
+      {
+        "id": "B",
+        "text": "前端页面的渲染循环"
+      },
+      {
+        "id": "C",
+        "text": "数据库索引的构建循环"
+      },
+      {
+        "id": "D",
+        "text": "网络请求的重试循环"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "agent loop 是模型在需要时调用工具、观察结果并继续思考的迭代过程，是智能体的核心机制。",
+    "tags": [
+      "Claude Platform",
+      "Agent 架构"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://platform.claude.com/docs"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A3-2",
+    "domainId": "D3",
+    "lessonIds": [
+      "A3"
+    ],
+    "type": "single",
+    "difficulty": "easy",
+    "stem": "关于 Claude Platform 与腾讯云 ADP，下列哪一项说法最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它们是两个独立平台，通用工程知识可复用，平台配置不可混写"
+      },
+      {
+        "id": "B",
+        "text": "它们是同一个平台的两种叫法"
+      },
+      {
+        "id": "C",
+        "text": "Claude Platform 是 ADP 的一个模块"
+      },
+      {
+        "id": "D",
+        "text": "ADP 是 Claude Platform 的一个模块"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "Claude Platform 由 Anthropic 提供，ADP 由腾讯云提供，是两个独立平台，不可混写，但通用工程知识可跨平台复用。",
+    "tags": [
+      "Claude Platform",
+      "平台边界"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://platform.claude.com/docs",
+      "https://cloud.tencent.com/document/product/1759"
+    ],
+    "authorNote": "SIMULATION：基于两个平台公开文档构建的辨析题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A3-3",
+    "domainId": "D3",
+    "lessonIds": [
+      "A3"
+    ],
+    "type": "single",
+    "difficulty": "hard",
+    "stem": "agent loop 与静态 Workflow 的关键区别是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "agent loop 由模型动态决策何时调用工具，静态 Workflow 是预定义流程"
+      },
+      {
+        "id": "B",
+        "text": "二者完全相同，只是名称不同"
+      },
+      {
+        "id": "C",
+        "text": "静态 Workflow 一定比 agent loop 更灵活"
+      },
+      {
+        "id": "D",
+        "text": "agent loop 不允许调用任何工具"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "agent loop 中模型动态决定下一步，Workflow 则是预先编排的固定流程，二者适用场景不同。",
+    "tags": [
+      "Claude Platform",
+      "Agent 架构"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://platform.claude.com/docs"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A4-1",
+    "domainId": "D3",
+    "lessonIds": [
+      "A4"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "用 Claude Code 执行长时间、低人工介入的代码迁移任务，最安全的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "让模型一次性重写全部文件，不设校验"
+      },
+      {
+        "id": "B",
+        "text": "建立「类型检查 + 测试通过」验收标准，按模块分批执行并自动校验"
+      },
+      {
+        "id": "C",
+        "text": "完全关闭测试，只看模型返回文字"
+      },
+      {
+        "id": "D",
+        "text": "让模型自由删除任何它认为不需要的文件"
+      }
+    ],
+    "answerIds": [
+      "B"
+    ],
+    "explanation": "长会话无人值守任务必须拆解为可自动校验的子任务，以测试和构建作为安全网，失败可回滚。",
+    "tags": [
+      "Claude Code",
+      "Harness"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "SIMULATION：基于公开工程实践构建的情景题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A4-2",
+    "domainId": "D3",
+    "lessonIds": [
+      "A4"
+    ],
+    "type": "single",
+    "difficulty": "easy",
+    "stem": "约束并校验智能体行为的工程框架通常称为什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "harness"
+      },
+      {
+        "id": "B",
+        "text": "cache"
+      },
+      {
+        "id": "C",
+        "text": "loader"
+      },
+      {
+        "id": "D",
+        "text": "serializer"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "harness 是对智能体行为进行约束、校验与评测的工程框架；cache、loader、serializer 是其他工程组件。",
+    "tags": [
+      "Claude Code",
+      "Harness"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A5-1",
+    "domainId": "D3",
+    "lessonIds": [
+      "A5"
+    ],
+    "type": "multiple",
+    "difficulty": "medium",
+    "stem": "MCP 服务端可以向模型暴露下列哪些能力？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tools（工具）"
+      },
+      {
+        "id": "B",
+        "text": "Resources（资源）"
+      },
+      {
+        "id": "C",
+        "text": "Prompts（提示词）"
+      },
+      {
+        "id": "D",
+        "text": "数据库物理磁盘分区"
+      }
+    ],
+    "answerIds": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "MCP 定义三类能力：Tools 执行动作、Resources 提供数据、Prompts 提供可复用提示词模板。磁盘分区不属于 MCP 抽象。",
+    "tags": [
+      "MCP"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A5-2",
+    "domainId": "D3",
+    "lessonIds": [
+      "A5"
+    ],
+    "type": "single",
+    "difficulty": "hard",
+    "stem": "关于 MCP 与 Agent Skills 的区别，下列哪一项最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "MCP 是连接外部系统的协议，Agent Skills 是可复用的任务方法包"
+      },
+      {
+        "id": "B",
+        "text": "二者是同一个东西的不同拼写"
+      },
+      {
+        "id": "C",
+        "text": "Agent Skills 只能用于前端，MCP 只能用于后端"
+      },
+      {
+        "id": "D",
+        "text": "MCP 只能暴露 Prompts，不能暴露 Tools"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "MCP 解决模型接入外部系统的统一协议问题；Skills 封装完整任务方法供复用，二者定位不同。",
+    "tags": [
+      "MCP",
+      "Agent Skills"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 官方公开文档整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A5-3",
+    "domainId": "D7",
+    "lessonIds": [
+      "A5"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "通过 MCP 把订单系统暴露给客服助手时，安全上最合理的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只暴露最小必要的只读查询工具，退款等危险操作保留人工审批"
+      },
+      {
+        "id": "B",
+        "text": "暴露全部工具，包括删除订单"
+      },
+      {
+        "id": "C",
+        "text": "关闭所有鉴权，方便模型调用"
+      },
+      {
+        "id": "D",
+        "text": "把所有操作合并为一个无参数工具"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "MCP 工具应遵循最小权限原则，危险操作需要人工审批；暴露越权工具会放大风险。",
+    "tags": [
+      "MCP",
+      "安全治理"
+    ],
+    "sourceType": "simulation",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "SIMULATION：基于公开安全原则构建的情景题。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A6-1",
+    "domainId": "D6",
+    "lessonIds": [
+      "A6"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "企业 AI 项目为什么应当 Pilot（试点）先行，而不是直接全面上线？",
+    "options": [
+      {
+        "id": "A",
+        "text": "小范围验证方案与业务价值，控制风险"
+      },
+      {
+        "id": "B",
+        "text": "试点能保证 100% 成功"
+      },
+      {
+        "id": "C",
+        "text": "全面上线成本一定更低"
+      },
+      {
+        "id": "D",
+        "text": "试点可以省略所有评测环节"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "试点用小范围验证方案有效性与业务价值，在问题集中爆发前控制风险，再决定是否规模化。",
+    "tags": [
+      "项目交付",
+      "Pilot"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 公开交付方法论整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A6-2",
+    "domainId": "D6",
+    "lessonIds": [
+      "A6"
+    ],
+    "type": "single",
+    "difficulty": "easy",
+    "stem": "项目验收时为什么必须建立业务基线（baseline）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "没有基线就无法量化改造前后的业务效果"
+      },
+      {
+        "id": "B",
+        "text": "基线只是为了让报告更长"
+      },
+      {
+        "id": "C",
+        "text": "基线可以替代功能测试"
+      },
+      {
+        "id": "D",
+        "text": "基线只在技术方案阶段有用"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "业务基线是改造前的指标基准，没有它就无法客观证明方案带来的价值。",
+    "tags": [
+      "项目交付",
+      "价值衡量"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 公开交付方法论整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A6-3",
+    "domainId": "D6",
+    "lessonIds": [
+      "A6"
+    ],
+    "type": "multiple",
+    "difficulty": "medium",
+    "stem": "30 天企业 AI Pilot 通常应覆盖哪些环节？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "客户需求发现与业务分析"
+      },
+      {
+        "id": "B",
+        "text": "价值衡量与试点规划"
+      },
+      {
+        "id": "C",
+        "text": "技术方案与开发评测"
+      },
+      {
+        "id": "D",
+        "text": "客户交付与验收推广"
+      }
+    ],
+    "answerIds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "完整 Pilot 覆盖从需求发现、业务分析、价值衡量、试点规划，到技术方案、开发评测、客户交付与验收推广的闭环。",
+    "tags": [
+      "项目交付",
+      "Pilot"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 公开交付方法论整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A7-1",
+    "domainId": "D5",
+    "lessonIds": [
+      "A7"
+    ],
+    "type": "single",
+    "difficulty": "medium",
+    "stem": "试点成功之后，为什么不能立即全量铺开？",
+    "options": [
+      {
+        "id": "A",
+        "text": "规模化还需要组织变革、价值衡量与推广机制"
+      },
+      {
+        "id": "B",
+        "text": "试点结果与规模化结果完全相同，可直接复制"
+      },
+      {
+        "id": "C",
+        "text": "规模化不需要任何培训"
+      },
+      {
+        "id": "D",
+        "text": "全量铺开后一定不会出现新问题"
+      }
+    ],
+    "answerIds": [
+      "A"
+    ],
+    "explanation": "试点验证的是单点可行性，规模化还需推动组织行为改变、持续衡量价值并建立推广支持机制。",
+    "tags": [
+      "企业推广",
+      "组织变革"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 公开推广方法整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  },
+  {
+    "id": "ANTH-A7-2",
+    "domainId": "D4",
+    "lessonIds": [
+      "A7"
+    ],
+    "type": "multiple",
+    "difficulty": "easy",
+    "stem": "企业规模化推广 AI 能力，下列哪些是必要组成？（多选）",
+    "options": [
+      {
+        "id": "A",
+        "text": "可复制的标准方案包"
+      },
+      {
+        "id": "B",
+        "text": "持续的变革管理与培训"
+      },
+      {
+        "id": "C",
+        "text": "可量化的价值衡量机制"
+      },
+      {
+        "id": "D",
+        "text": "一线用户的使用支持与激励"
+      }
+    ],
+    "answerIds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "规模化需要可复制模式、变革管理、价值衡量与一线支持四方面协同，缺一不可。",
+    "tags": [
+      "企业推广"
+    ],
+    "sourceType": "official_doc",
+    "sourceUrls": [
+      "https://docs.anthropic.com/"
+    ],
+    "authorNote": "OFFICIAL_PUBLIC_REFERENCE：依据 Anthropic 公开推广方法整理。",
+    "status": "published",
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "examEligible": false
+  }
+]
