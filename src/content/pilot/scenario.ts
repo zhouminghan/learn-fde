@@ -588,14 +588,24 @@ export const enterprisePilotScenario: PilotScenario = {
     total: 100,
     passScore: 70
   },
+  riskLabels: {
+    vague_scope: '需求范围模糊',
+    no_baseline: '缺少业务基线',
+    budget_overrun: '预算超支',
+    stale_kb: '知识库过期',
+    permission_gap: '权限配置不合理',
+    mcp_failure_unhandled: 'MCP 失败未处理',
+    eval_below_target: '评测未达标',
+    adoption_risk: '推广缺乏支撑'
+  },
   riskConsequences: {
-    vague_scope: '需求范围模糊：后续交付验收口径不清，客户反复变更范围。',
-    no_baseline: '缺少业务基线：验收阶段无法量化业务价值，管理层质疑投入。',
-    budget_overrun: '未控制成本：验收阶段客户预算不足，项目缩水。',
-    stale_kb: '知识库存在过期内容：评测阶段出现错误答案，返工。',
-    permission_gap: '权限配置不合理：存在越权访问客户数据风险（关键）。',
-    mcp_failure_unhandled: 'MCP 工具失败未处理：集成联调返工，交付延期。',
-    eval_below_target: '评测未达标即交付：客户验收失败，信任受损。',
-    adoption_risk: '推广缺乏培训与价值衡量：试点成功难以规模化。'
+    vague_scope: '后续交付验收口径不清，客户反复变更范围。',
+    no_baseline: '验收阶段无法量化业务价值，管理层质疑投入。',
+    budget_overrun: '验收阶段客户预算不足，项目缩水。',
+    stale_kb: '评测阶段出现错误答案，返工。',
+    permission_gap: '存在越权访问客户数据风险（关键）。',
+    mcp_failure_unhandled: '集成联调返工，交付延期。',
+    eval_below_target: '客户验收失败，信任受损。',
+    adoption_risk: '试点成功难以规模化。'
   }
 }

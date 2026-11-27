@@ -199,6 +199,7 @@ import {
   completePilotTask,
   computePilotReport,
   createPilotRun,
+  dimensionScore,
   finishPilot,
   phaseStatus,
   progressPercent,
@@ -250,24 +251,11 @@ function chosenLabel(task: PilotTask) {
 }
 
 function riskLabel(id: string) {
-  const map: Record<string, string> = {
-    vague_scope: '需求范围模糊',
-    no_baseline: '缺少业务基线',
-    budget_overrun: '预算超支',
-    stale_kb: '知识库过期',
-    permission_gap: '权限配置不合理',
-    mcp_failure_unhandled: 'MCP 失败未处理',
-    eval_below_target: '评测未达标',
-    adoption_risk: '推广缺乏支撑'
-  }
-  return map[id] ?? id
+  return scenario.riskLabels[id] ?? id
 }
 
 function scorePreview(dimensionId: string) {
-  const d = scenario.scoring.dimensions.find((x) => x.id === dimensionId)
-  if (!d) return 0
-  const raw = run.value.scores[dimensionId as keyof typeof run.value.scores] ?? 0
-  return Math.max(0, Math.min(d.max, Math.round(d.max / 2 + (raw as number))))
+  return dimensionScore(scenario, run.value, dimensionId)
 }
 
 async function complete(task: PilotTask) {

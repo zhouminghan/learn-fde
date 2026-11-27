@@ -62,6 +62,7 @@ export interface PilotScenario {
     total: number
     passScore: number
   }
+  riskLabels: Record<string, string>
   riskConsequences: Record<string, string>
 }
 

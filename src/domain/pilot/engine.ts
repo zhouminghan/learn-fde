@@ -5,6 +5,7 @@ import type {
   PilotScenario,
   PilotTask
 } from '@/types/pilot'
+import { nowIso } from '@/utils/id'
 
 export type PhaseStatus = 'locked' | 'available' | 'in_progress' | 'completed'
 export type TaskStatus = 'locked' | 'available' | 'completed'
@@ -19,8 +20,8 @@ export function createPilotRun(scenario: PilotScenario): PilotRunState {
     scores: {},
     risks: [],
     criticals: [],
-    startedAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    startedAt: nowIso(),
+    updatedAt: nowIso()
   }
 }
 
@@ -107,7 +108,7 @@ export function completePilotTask(
     scores,
     risks: [...risks],
     criticals: [...criticals],
-    updatedAt: new Date().toISOString()
+    updatedAt: nowIso()
   }
 }
 
@@ -115,14 +116,23 @@ export function finishPilot(scenario: PilotScenario, state: PilotRunState): Pilo
   if (state.status === 'finished') return state
   const allDone = allTasks(scenario).every((t) => state.completedTaskIds.includes(t.id))
   if (!allDone) return state
-  return { ...state, status: 'finished', finishedAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
+  return { ...state, status: 'finished', finishedAt: nowIso(), updatedAt: nowIso() }
+}
+
+export function dimensionScore(
+  scenario: PilotScenario,
+  state: PilotRunState,
+  dimensionId: string
+): number {
+  const dimension = scenario.scoring.dimensions.find((d) => d.id === dimensionId)
+  if (!dimension) return 0
+  const raw = state.scores[dimension.id] ?? 0
+  return Math.max(0, Math.min(dimension.max, Math.round(dimension.max / 2 + raw)))
 }
 
 export function computePilotReport(scenario: PilotScenario, state: PilotRunState): PilotReport {
   const dimensions = scenario.scoring.dimensions.map((d) => {
-    const raw = state.scores[d.id] ?? 0
-    const base = d.max / 2
-    const score = Math.max(0, Math.min(d.max, Math.round(base + raw)))
+    const score = dimensionScore(scenario, state, d.id)
     return { id: d.id, label: d.label, score, max: d.max }
   })
   const totalScore = dimensions.reduce((sum, d) => sum + d.score, 0)
