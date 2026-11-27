@@ -8,6 +8,39 @@ export interface QuestionResult {
   expectedIds: string[]
 }
 
+function normalizeIds(ids: string[]): string[] {
+  return [...new Set(ids)].sort()
+}
+
+function isCorrect(question: Question, selectedIds: string[]): boolean {
+  const expected = normalizeIds(question.answerIds)
+  const actual = normalizeIds(selectedIds)
+  return (
+    expected.length === actual.length &&
+    expected.every((id, index) => id === actual[index])
+  )
+}
+
+function scoreFor(
+  question: Question,
+  blueprint: ExamBlueprint,
+  correct: boolean
+): number {
+  if (!correct) return 0
+  return question.type === 'single'
+    ? blueprint.questionScores.single
+    : blueprint.questionScores.multiple
+}
+
+function evaluate(
+  question: Question,
+  selectedIds: string[],
+  blueprint: ExamBlueprint
+): { correct: boolean; score: number } {
+  const correct = isCorrect(question, selectedIds)
+  return { correct, score: scoreFor(question, blueprint, correct) }
+}
+
 /**
  * 判分口径：
  * - 单选：所选答案与标准答案完全一致得 questionScores.single 分。
@@ -20,34 +53,21 @@ export function scoreQuestion(
   selectedIds: string[],
   blueprint: ExamBlueprint
 ): number {
-  const expected = [...question.answerIds].sort()
-  const actual = [...new Set(selectedIds)].sort()
-  const isCorrect =
-    expected.length === actual.length &&
-    expected.every((id, index) => id === actual[index])
-
-  if (!isCorrect) return 0
-  return question.type === 'single'
-    ? blueprint.questionScores.single
-    : blueprint.questionScores.multiple
+  return scoreFor(question, blueprint, isCorrect(question, selectedIds))
 }
 
 export function isAnswerCorrect(question: Question, selectedIds: string[]): boolean {
-  const expected = [...question.answerIds].sort()
-  const actual = [...new Set(selectedIds)].sort()
-  return (
-    expected.length === actual.length &&
-    expected.every((id, index) => id === actual[index])
-  )
+  return isCorrect(question, selectedIds)
 }
 
 export function scoreExam(attempt: ExamAttempt, blueprint: ExamBlueprint) {
   const results: QuestionResult[] = attempt.questionSnapshots.map((question) => {
     const selectedIds = attempt.answers[question.id] ?? []
+    const { correct, score } = evaluate(question, selectedIds, blueprint)
     return {
       questionId: question.id,
-      correct: isAnswerCorrect(question, selectedIds),
-      score: scoreQuestion(question, selectedIds, blueprint),
+      correct,
+      score,
       selectedIds,
       expectedIds: question.answerIds
     }
@@ -68,8 +88,7 @@ export function computeDomainStats(
 
   for (const question of attempt.questionSnapshots) {
     const selectedIds = attempt.answers[question.id] ?? []
-    const correct = isAnswerCorrect(question, selectedIds)
-    const score = scoreQuestion(question, selectedIds, blueprint)
+    const { correct, score } = evaluate(question, selectedIds, blueprint)
     const entry = byDomain.get(question.domainId) ?? { total: 0, correct: 0, score: 0 }
     entry.total += 1
     entry.correct += correct ? 1 : 0
