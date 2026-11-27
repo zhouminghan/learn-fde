@@ -116,6 +116,7 @@ src/content ──> src/types
 | `68f635f` | 更新治理进度与执行记录 | 无代码改动 |
 | `9f3ef7b` | 进度模块归一并补充测试 | typecheck 0 + 50 单测通过 |
 | `0029241` | verify 纳入重复题检测 | `content:check-duplicates` 0 对重复 |
+| `685ee84` | 架构校验脚本可测试化并补充契约测试 | `architecture:check` 通过 + 54 单测通过 |
 
 ## 8. 验收标准映射
 
