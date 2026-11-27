@@ -1,4 +1,4 @@
-export { getDatabase, isStorageAvailable, DB_NAME, DB_VERSION } from './database'
+export { getDatabase, DB_NAME, DB_VERSION } from './database'
 export * as courseProgressRepo from './repositories/course-progress'
 export * as practiceRepo from './repositories/practice'
 export * as examRepo from './repositories/exam'

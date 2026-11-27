@@ -41,13 +41,3 @@ export function getDatabase(): LearnFDEDatabase {
   if (!instance) instance = new LearnFDEDatabase()
   return instance
 }
-
-export async function isStorageAvailable(): Promise<boolean> {
-  try {
-    const db = getDatabase()
-    await db.open()
-    return true
-  } catch {
-    return false
-  }
-}

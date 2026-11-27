@@ -68,18 +68,6 @@ export function practiceStats(attempts: PracticeAttempt[]) {
   }
 }
 
-export function examTrend(attempts: ExamAttempt[]) {
-  return attempts
-    .filter((a) => isCompletedExamAttempt(a) && typeof a.score === 'number')
-    .sort((a, b) => (a.submittedAt ?? a.startedAt).localeCompare(b.submittedAt ?? b.startedAt))
-    .map((a) => ({
-      id: a.id,
-      submittedAt: a.submittedAt ?? a.startedAt,
-      score: a.score ?? 0,
-      durationSeconds: a.durationSeconds
-    }))
-}
-
 export function domainMastery(
   attempts: ExamAttempt[],
   practice: PracticeAttempt[],
