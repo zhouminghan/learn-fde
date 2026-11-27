@@ -134,6 +134,7 @@ src/content ──> src/types
 | `3aa30de` | 题量覆盖校验提取到领域模块 | 58 单测通过 + content:validate 0 + docs:build 0 |
 | `796ef2c` | 删除无调用方的死代码导出 | typecheck 0 + 58 单测通过 + docs:build 0 |
 | `1b72d66` | 架构校验增加循环依赖检测 | `architecture:check` 通过 + 60 单测通过 |
+| `06217fa` | 架构校验覆盖动态导入 | `architecture:check` 通过 + 64 单测通过 |
 
 ## 8. 验收标准映射
 
