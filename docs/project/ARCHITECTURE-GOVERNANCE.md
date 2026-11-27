@@ -17,6 +17,8 @@
 
 早期将与上述未提交文件重叠的目标标记为 `DEFERRED`；随后在隔离分支上完成了 `backup.ts`、`content/index.ts`、`config.mts` 的归一（D3/D5/D9）。这些改动仅落在本分支，与 `main` 未提交工作合并时需人工对账。`database.ts`、`types/index.ts`、`exam-generator.ts`、`validate-content.ts` 等仍保持不动。
 
+未提交工作的只读架构审计与迁移计划见 [UNCOMMITTED-WORK-AUDIT.md](./UNCOMMITTED-WORK-AUDIT.md)。待内容提交后，其中的 U1-U6 进入任务池实施。
+
 ## 2. 架构地图（HEAD 基线）
 
 ### 2.1 分层与职责
