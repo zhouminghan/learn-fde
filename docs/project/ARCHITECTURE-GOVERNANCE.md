@@ -113,6 +113,9 @@ src/content ──> src/types
 | `a8a73c1` | 时间戳生成归一为 nowIso | typecheck 0 + 46 单测通过 |
 | `92c9c30` | 分析统计累加逻辑归一 | typecheck 0 + 46 单测通过 |
 | `c4efbec` | 增加架构分层防回归校验 | `architecture:check` 通过（48 文件）+ typecheck 0 + docs:build 0 |
+| `68f635f` | 更新治理进度与执行记录 | 无代码改动 |
+| `9f3ef7b` | 进度模块归一并补充测试 | typecheck 0 + 50 单测通过 |
+| `0029241` | verify 纳入重复题检测 | `content:check-duplicates` 0 对重复 |
 
 ## 8. 验收标准映射
 
