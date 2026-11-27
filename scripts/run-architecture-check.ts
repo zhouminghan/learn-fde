@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { checkArchitecture } from './check-architecture'
+import { checkArchitecture, detectCycles } from './check-architecture'
 
 const root = process.cwd()
 
@@ -25,13 +25,15 @@ const targets = files.map((file) => ({
   source: readFileSync(file, 'utf8')
 }))
 
-const violations = checkArchitecture(targets)
+const ruleViolations = checkArchitecture(targets)
+const cycleViolations = detectCycles(targets).map((cycle) => `cycle: ${cycle}`)
+const violations = [...ruleViolations, ...cycleViolations]
 
 if (violations.length > 0) {
-  console.error('架构分层校验失败：')
+  console.error('架构校验失败：')
   for (const violation of violations) console.error(`  - ${violation}`)
   process.exit(1)
 }
 
-console.log(`架构分层校验通过（${files.length} 个源文件）`)
+console.log(`架构校验通过（${files.length} 个源文件）`)
 

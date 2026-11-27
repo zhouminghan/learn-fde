@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkArchitecture } from '../../scripts/check-architecture'
+import { checkArchitecture, detectCycles } from '../../scripts/check-architecture'
 
 describe('checkArchitecture', () => {
   it('允许 UI 层通过 @/storage 桶访问', () => {
@@ -40,5 +40,37 @@ describe('checkArchitecture', () => {
       }
     ])
     expect(violations).toEqual([])
+  })
+})
+
+describe('detectCycles', () => {
+  it('报告跨模块循环依赖', () => {
+    const cycles = detectCycles([
+      {
+        relPath: 'src/domain/a.ts',
+        source: `import { b } from './b'`
+      },
+      {
+        relPath: 'src/domain/b.ts',
+        source: `import { a } from './a'`
+      }
+    ])
+    expect(cycles.length).toBeGreaterThan(0)
+    expect(cycles[0]).toContain('a')
+    expect(cycles[0]).toContain('b')
+  })
+
+  it('无循环时返回空数组', () => {
+    const cycles = detectCycles([
+      {
+        relPath: 'src/domain/a.ts',
+        source: `import { b } from './b'`
+      },
+      {
+        relPath: 'src/domain/b.ts',
+        source: `import type { T } from '@/types'`
+      }
+    ])
+    expect(cycles).toEqual([])
   })
 })

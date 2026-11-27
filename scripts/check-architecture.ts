@@ -130,3 +130,42 @@ export function checkArchitecture(files: ArchitectureFile[]): string[] {
   return violations
 }
 
+export function detectCycles(files: ArchitectureFile[]): string[] {
+  const nodes = new Set(files.map((file) => normalize(file.relPath)))
+  const graph = new Map<string, string[]>()
+
+  for (const file of files) {
+    const from = normalize(file.relPath)
+    const edges = new Set<string>()
+    for (const spec of importSpecifiers(file.source, from)) {
+      const resolved = resolveSpecifier(spec, from)
+      if (resolved && resolved !== from && nodes.has(resolved)) edges.add(resolved)
+    }
+    graph.set(from, [...edges])
+  }
+
+  const cycles: string[] = []
+  const visiting = new Set<string>()
+  const visited = new Set<string>()
+  const stack: string[] = []
+
+  function dfs(node: string) {
+    if (visiting.has(node)) {
+      const start = stack.indexOf(node)
+      if (start >= 0) cycles.push([...stack.slice(start), node].join(' -> '))
+      return
+    }
+    if (visited.has(node)) return
+
+    visiting.add(node)
+    stack.push(node)
+    for (const next of graph.get(node) ?? []) dfs(next)
+    stack.pop()
+    visiting.delete(node)
+    visited.add(node)
+  }
+
+  for (const node of nodes) dfs(node)
+  return [...new Set(cycles)]
+}
+
