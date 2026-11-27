@@ -24,7 +24,7 @@
     "content:validate": "node --import tsx scripts/validate-content.ts",
     "content:check-duplicates": "node --import tsx scripts/check-duplicates.ts",
     "architecture:check": "node --import tsx scripts/check-architecture.ts",
-    "verify": "npm run architecture:check && npm run typecheck && npm run test && npm run content:validate && npm run docs:build && npm run test:e2e",
+    "verify": "npm run architecture:check && npm run typecheck && npm run test && npm run content:validate && npm run content:check-duplicates && npm run docs:build && npm run test:e2e",
     "verify:full": "npm run verify && npm run test:visual"
   },
   "dependencies": {
