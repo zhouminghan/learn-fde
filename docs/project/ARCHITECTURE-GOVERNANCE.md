@@ -83,6 +83,8 @@ src/content ──> src/types
 | D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | DONE（G6） |
 | D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DONE（G8） |
 | D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | DONE（G9） |
+| D11 | `HomePage.vue` | 手写 `continueLesson` 与 `weakestDomains` 的并行实现 | DONE（G11） |
+| D12 | `HomePage.vue` / `RecordsPage.vue` | 练习总量 `reduce` 与 `practiceStats` 重复 | DONE（G12） |
 
 ## 5. 规范偏离清单
 
@@ -103,6 +105,8 @@ src/content ──> src/types
 | G7 | 架构分层防回归脚本（V1） | COMPLETED | `architecture:check` + typecheck |
 | G4 | 备份表清单统一与版本号单一来源（D3/D5） | COMPLETED | 单测 + typecheck + docs:build |
 | G8 | 配置与内容共享课程访问器（D9） | COMPLETED | typecheck + docs:build |
+| G11 | 考试生命周期谓词归一并消除首页并行实现（D11） | COMPLETED | 56 单测 + typecheck + docs:build |
+| G12 | 练习统计复用领域实现（D12） | COMPLETED | typecheck + docs:build |
 
 ## 7. 执行记录
 
@@ -121,6 +125,8 @@ src/content ──> src/types
 | `685ee84` | 架构校验脚本可测试化并补充契约测试 | `architecture:check` 通过 + 54 单测通过 |
 | `b276a47` | 备份模块统一表清单并单一来源版本号 | typecheck 0 + 54 单测通过 + docs:build 0 |
 | `ab0dd59` | 课程数据访问器单一来源 | typecheck 0 + docs:build 0 + architecture:check 通过（49 文件） |
+| `73af57e` | 考试生命周期谓词归一并消除首页并行实现 | 56 单测通过 + docs:build 0 + architecture:check 通过（50 文件） |
+| `d4eb98b` | 练习统计复用领域实现 | typecheck 0 + docs:build 0 |
 
 ## 8. 验收标准映射
 
