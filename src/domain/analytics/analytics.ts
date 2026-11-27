@@ -11,6 +11,22 @@ export interface DomainMastery {
   level: MasteryLevel
 }
 
+type StatEntry = { total: number; correct: number }
+
+function accumulateExamStats(attempts: ExamAttempt[]): Map<string, StatEntry> {
+  const acc = new Map<string, StatEntry>()
+  for (const attempt of attempts) {
+    if (attempt.status !== 'submitted' && attempt.status !== 'timeout') continue
+    for (const stat of attempt.domainStats ?? []) {
+      const entry = acc.get(stat.domainId) ?? { total: 0, correct: 0 }
+      entry.total += stat.total
+      entry.correct += stat.correct
+      acc.set(stat.domainId, entry)
+    }
+  }
+  return acc
+}
+
 export function courseCompletion(progress: CourseProgress[], totalLessons: number) {
   const completed = progress.filter((p) => p.status === 'completed').length
   const inProgress = progress.filter((p) => p.status === 'in_progress').length
@@ -27,18 +43,7 @@ export function weakestDomains(
   domains: { id: string; title: string }[],
   limit = 3
 ) {
-  const submitted = attempts.filter(
-    (a) => (a.status === 'submitted' || a.status === 'timeout') && a.domainStats
-  )
-  const acc = new Map<string, { total: number; correct: number }>()
-  for (const attempt of submitted) {
-    for (const stat of attempt.domainStats ?? []) {
-      const entry = acc.get(stat.domainId) ?? { total: 0, correct: 0 }
-      entry.total += stat.total
-      entry.correct += stat.correct
-      acc.set(stat.domainId, entry)
-    }
-  }
+  const acc = accumulateExamStats(attempts)
 
   return [...acc.entries()]
     .map(([domainId, value]) => ({
@@ -80,17 +85,7 @@ export function domainMastery(
   domains: { id: string; title: string }[],
   minSamples = 5
 ): DomainMastery[] {
-  const acc = new Map<string, { total: number; correct: number }>()
-
-  for (const attempt of attempts) {
-    if (attempt.status !== 'submitted' && attempt.status !== 'timeout') continue
-    for (const stat of attempt.domainStats ?? []) {
-      const entry = acc.get(stat.domainId) ?? { total: 0, correct: 0 }
-      entry.total += stat.total
-      entry.correct += stat.correct
-      acc.set(stat.domainId, entry)
-    }
-  }
+  const acc = accumulateExamStats(attempts)
 
   for (const attempt of practice) {
     const domainId = domains.find((d) => attempt.filters.domainIds?.includes(d.id))?.id
