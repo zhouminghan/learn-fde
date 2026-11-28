@@ -82,6 +82,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { BookPlus, Star } from '@lucide/vue'
 import { curriculum, examBlueprint, loadPublishedQuestions, domainShortTitle } from '@/content'
+import { filterQuestions } from '@/domain/questions/filter'
 import { difficultyLabel, sourceLabel } from '@/domain/questions/labels'
 import type { Difficulty, Question, QuestionType } from '@/types'
 
@@ -96,21 +97,11 @@ const page = ref(1)
 const pageSize = 10
 
 const filtered = computed(() => {
-  const kw = keyword.value.trim().toLowerCase()
-  return all.filter((q) => {
-    if (filterDomain.value && q.domainId !== filterDomain.value) return false
-    if (filterType.value && q.type !== filterType.value) return false
-    if (filterDifficulty.value && q.difficulty !== filterDifficulty.value) return false
-    if (!kw) return true
-    const haystack = [
-      q.stem,
-      ...q.options.map((o) => o.text),
-      q.explanation,
-      ...q.tags
-    ]
-      .join(' ')
-      .toLowerCase()
-    return haystack.includes(kw)
+  return filterQuestions(all, {
+    domainId: filterDomain.value,
+    type: filterType.value,
+    difficulty: filterDifficulty.value,
+    keyword: keyword.value
   })
 })
 

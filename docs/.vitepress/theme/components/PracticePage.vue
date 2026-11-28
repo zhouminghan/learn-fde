@@ -110,6 +110,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { curriculum, loadPublishedQuestions } from '@/content'
+import { filterQuestions } from '@/domain/questions/filter'
 import type { Question, QuestionType, Difficulty } from '@/types'
 import QuestionView from './QuestionView.vue'
 import { newId, nowIso } from '@/utils/id'
@@ -135,13 +136,7 @@ const finished = ref(false)
 const correctCount = ref(0)
 
 const matched = computed(() => {
-  return allQuestions.filter((q) => {
-    if (filters.value.domainId && q.domainId !== filters.value.domainId) return false
-    if (filters.value.lessonId && !q.lessonIds.includes(filters.value.lessonId)) return false
-    if (filters.value.type && q.type !== filters.value.type) return false
-    if (filters.value.difficulty && q.difficulty !== filters.value.difficulty) return false
-    return true
-  })
+  return filterQuestions(allQuestions, filters.value)
 })
 
 const matchedCount = computed(() => matched.value.length)
