@@ -38,7 +38,7 @@
         <div class="question-card__head">
           <div class="tags">
             <span class="tag">{{ q.type === 'single' ? '单选' : '多选' }}</span>
-            <span class="tag tag--domain">{{ domainTitle(q.domainId) }}</span>
+            <span class="tag tag--domain">{{ domainShortTitle(q.domainId) }}</span>
             <span class="tag" :class="'tag--' + q.difficulty">{{ difficultyLabel(q.difficulty) }}</span>
             <span class="tag tag--score">{{ scoreLabel(q) }}</span>
             <span class="tag tag--id">{{ q.id }}</span>
@@ -81,8 +81,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { BookPlus, Star } from '@lucide/vue'
-import { curriculum, examBlueprint, loadPublishedQuestions } from '@/content'
-import type { Difficulty, Question, QuestionType, SourceType } from '@/types'
+import { curriculum, examBlueprint, loadPublishedQuestions, domainShortTitle } from '@/content'
+import { difficultyLabel, sourceLabel } from '@/domain/questions/labels'
+import type { Difficulty, Question, QuestionType } from '@/types'
 
 const all = loadPublishedQuestions()
 const domains = curriculum.domains
@@ -119,24 +120,6 @@ const paged = computed(() => {
   const start = (page.value - 1) * pageSize
   return filtered.value.slice(start, start + pageSize)
 })
-
-function domainTitle(id: string) {
-  return curriculum.domains.find((d) => d.id === id)?.shortTitle ?? id
-}
-
-function difficultyLabel(d: Difficulty) {
-  return d === 'easy' ? '简单' : d === 'medium' ? '中等' : '困难'
-}
-
-function sourceLabel(s: SourceType) {
-  return s === 'original'
-    ? '原创练习'
-    : s === 'official_doc'
-      ? '官方公开资料'
-      : s === 'simulation'
-        ? '模拟情景'
-        : '基于官方知识点'
-}
 
 function scoreLabel(q: Question) {
   const score = q.type === 'single' ? examBlueprint.questionScores.single : examBlueprint.questionScores.multiple

@@ -147,7 +147,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Clock, Flag } from '@lucide/vue'
-import { curriculum, examBlueprint, loadPublishedQuestions } from '@/content'
+import { curriculum, examBlueprint, loadPublishedQuestions, domainTitle } from '@/content'
 import { generateExam } from '@/domain/exam/exam-generator'
 import { scoreExam } from '@/domain/exam/exam-scoring'
 import type { ExamAttempt } from '@/types'
@@ -213,10 +213,6 @@ const wrongList = computed(() => {
     })
     .filter((w) => !w.correct)
 })
-
-function domainTitle(id: string) {
-  return curriculum.domains.find((d) => d.id === id)?.title ?? id
-}
 
 function isMarked(qid: string) {
   return attempt.value?.markedQuestionIds.includes(qid) ?? false

@@ -11,3 +11,11 @@ export function domainById(id: string) {
   return curriculum.domains.find((d) => d.id === id)
 }
 
+export function domainShortTitle(id: string): string {
+  return domainById(id)?.shortTitle ?? id
+}
+
+export function domainTitle(id: string): string {
+  return domainById(id)?.title ?? id
+}
+

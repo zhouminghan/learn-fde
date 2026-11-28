@@ -1,4 +1,13 @@
 import type { CourseProgress, LessonMeta } from '@/types'
+import type { CourseProgressStatus } from '@/types'
+
+export function courseStatusLabel(status: CourseProgressStatus): string {
+  return status === 'completed'
+    ? '已完成'
+    : status === 'in_progress'
+      ? '学习中'
+      : '未开始'
+}
 
 function orderedLessons(lessons: LessonMeta[]): LessonMeta[] {
   return [...lessons].sort((a, b) => a.order - b.order)

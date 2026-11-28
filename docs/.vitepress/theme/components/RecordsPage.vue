@@ -62,7 +62,7 @@
       <div v-for="w in wrongRows" :key="w.question.id" class="wrong-row">
         <div>
           <p class="wrong-row__stem">{{ w.question.stem }}</p>
-          <p class="wrong-row__meta">累计错误 {{ w.count }} 次 · {{ domainTitle(w.question.domainId) }}</p>
+          <p class="wrong-row__meta">累计错误 {{ w.count }} 次 · {{ domainShortTitle(w.question.domainId) }}</p>
         </div>
         <button class="icon-btn" title="移除错题" aria-label="移除错题" @click="removeWrong(w.question.id)">×</button>
       </div>
@@ -102,9 +102,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { curriculum, loadPublishedQuestions } from '@/content'
+import { curriculum, loadPublishedQuestions, domainShortTitle } from '@/content'
 import { domainMastery, practiceStats, reviewRecommendations } from '@/domain/analytics/analytics'
 import { isCompletedExamAttempt } from '@/domain/exam/exam-status'
+import { courseStatusLabel } from '@/domain/progress/progress'
 import type { CourseProgress, ExamAttempt, PracticeAttempt, Question, WrongQuestionRecord } from '@/types'
 
 const progress = ref<CourseProgress[]>([])
@@ -169,11 +170,7 @@ function statusOf(id: string) {
 
 function statusLabel(id: string) {
   const s = statusOf(id)
-  return s === 'completed' ? '已完成' : s === 'in_progress' ? '学习中' : '未开始'
-}
-
-function domainTitle(id: string) {
-  return curriculum.domains.find((d) => d.id === id)?.shortTitle ?? id
+  return courseStatusLabel(s)
 }
 
 function masteryLabel(level: string) {

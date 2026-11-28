@@ -65,7 +65,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { curriculum } from '@/content'
+import { curriculum, domainShortTitle } from '@/content'
+import { courseStatusLabel } from '@/domain/progress/progress'
 import type { CourseProgress } from '@/types'
 
 const progress = ref<CourseProgress[]>([])
@@ -88,14 +89,11 @@ function statusOf(id: string) {
 
 function statusLabel(id: string) {
   const s = statusOf(id)
-  return s === 'completed' ? '已完成' : s === 'in_progress' ? '学习中' : '未开始'
+  return courseStatusLabel(s)
 }
 
 function domainTitles(ids: string[]) {
-  return ids
-    .map((id) => curriculum.domains.find((d) => d.id === id)?.shortTitle)
-    .filter(Boolean)
-    .join(' · ')
+  return ids.map(domainShortTitle).join(' · ')
 }
 
 function pathOf(id: string) {

@@ -4,7 +4,7 @@
       <div class="qview__tags">
         <span class="qview__type">{{ question.type === 'single' ? '单选题' : '多选题' }}</span>
         <span class="qview__difficulty" :class="'diff--' + question.difficulty">{{ difficultyLabel }}</span>
-        <span class="qview__domain">{{ domainTitle }}</span>
+        <span class="qview__domain">{{ domainLabel }}</span>
         <span class="qview__score">{{ questionScore }} 分</span>
         <span class="qview__id">题号 {{ question.id }}</span>
       </div>
@@ -68,8 +68,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Check, Star } from '@lucide/vue'
-import { curriculum, examBlueprint } from '@/content'
-import type { Question, SourceType } from '@/types'
+import { examBlueprint, domainShortTitle, domainTitle } from '@/content'
+import { difficultyLabel as difficultyLabelOf, sourceLabel } from '@/domain/questions/labels'
+import type { Question } from '@/types'
 
 const props = withDefaults(defineProps<{
   question: Question
@@ -87,21 +88,11 @@ const emit = defineEmits<{
   (e: 'bookmark', id: string): void
 }>()
 
-const difficultyLabel = computed(() =>
-  props.question.difficulty === 'easy'
-    ? '简单'
-    : props.question.difficulty === 'medium'
-      ? '中等'
-      : '困难'
-)
+const difficultyLabel = computed(() => difficultyLabelOf(props.question.difficulty))
 
-const domainTitle = computed(
-  () => curriculum.domains.find((d) => d.id === props.question.domainId)?.shortTitle ?? props.question.domainId
-)
+const domainLabel = computed(() => domainShortTitle(props.question.domainId))
 
-const fullDomainTitle = computed(
-  () => curriculum.domains.find((d) => d.id === props.question.domainId)?.title ?? props.question.domainId
-)
+const fullDomainTitle = computed(() => domainTitle(props.question.domainId))
 
 const questionScore = computed(() =>
   props.question.type === 'single'
@@ -114,16 +105,6 @@ const answerText = computed(() => props.question.answerIds.join('、'))
 const selectedText = computed(() =>
   props.selected.length ? props.selected.join('、') : '未作答'
 )
-
-function sourceLabel(s: SourceType) {
-  return s === 'original'
-    ? '原创练习'
-    : s === 'official_doc'
-      ? '官方公开资料'
-      : s === 'simulation'
-        ? '模拟情景'
-        : '基于官方知识点'
-}
 
 const correct = computed(() => {
   const expected = [...props.question.answerIds].sort()

@@ -32,6 +32,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import { CheckCircle2, RotateCcw, Star } from '@lucide/vue'
 import { curriculum } from '@/content'
+import { courseStatusLabel } from '@/domain/progress/progress'
 import type { LessonMeta } from '@/types'
 
 const { page } = useData()
@@ -46,13 +47,7 @@ const lesson = computed<LessonMeta | undefined>(() => {
   return curriculum.lessons.find((l) => l.path === path)
 })
 
-const statusLabel = computed(() =>
-  status.value === 'completed'
-    ? '已完成'
-    : status.value === 'in_progress'
-      ? '学习中'
-      : '未开始'
-)
+const statusLabel = computed(() => courseStatusLabel(status.value))
 
 onMounted(async () => {
   if (!lesson.value) return

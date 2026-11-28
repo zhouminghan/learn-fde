@@ -7,7 +7,7 @@ import evaluationOptimization from './questions/evaluation-optimization.json'
 import supplementary from './questions/supplementary.json'
 import anthropicCore from './questions/anthropic-core.json'
 
-export { curriculum, lessonById, domainById } from './curriculum'
+export { curriculum, lessonById, domainById, domainShortTitle, domainTitle } from './curriculum'
 export const examBlueprint = blueprintJson as unknown as ExamBlueprint
 
 export const questionFiles = {
