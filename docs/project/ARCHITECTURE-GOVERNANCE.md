@@ -52,7 +52,7 @@ src/content ──> src/types
 
 | 状态 | 权威所有者 | 备注 |
 | --- | --- | --- |
-| 课程进度/练习/考试/错题/收藏/笔记/设置 | `src/storage/repositories/*`（IndexedDB，7 张表） | 页面层仅调用 Repository |
+| 课程进度/练习/考试/错题/收藏/笔记/设置/Pilot | `src/storage/repositories/*`（IndexedDB，8 张表） | 页面层仅调用 Repository |
 | 主题偏好 | `src/storage/settings.ts`（IndexedDB，可备份）+ `theme-preference.ts`（localStorage，启动防闪烁） | 见 D6 |
 | 学习数据备份 | `src/storage/backup.ts` | `learn-fde-backup` v1 |
 
@@ -79,11 +79,15 @@ src/content ──> src/types
 | D5 | `src/storage/backup.ts` | `APP_VERSION = '0.1.0'` 与 `package.json` 重复 | DONE（G4） |
 | D6 | 主题偏好 | localStorage 与 IndexedDB 双写（有意设计） | 记录，保留 |
 | D7 | `src/domain/lab/engine.ts` | 局部 `nextIndex` 遮蔽模块函数 `nextIndex` | DONE（G6） |
+| D8 | `src/content/index.ts` | JSON 导入使用 `as unknown as` 强转 | 记录，低优先级 |
 | D9 | `docs/.vitepress/config.mts` | 重新导入 `curriculum.json` 并强转 | DONE（G8） |
 | D10 | `src/domain/analytics/analytics.ts` | 考试知识域统计累加逻辑在多处重复 | DONE（G9） |
 | D11 | `HomePage.vue` | 手写 `continueLesson` 与 `weakestDomains` 的并行实现 | DONE（G11） |
 | D12 | `HomePage.vue` / `RecordsPage.vue` | 练习总量 `reduce` 与 `practiceStats` 重复 | DONE（G12） |
 | D13 | `scripts/validate-content.ts` | 题量覆盖校验内联在 CLI 脚本中 | DONE（G13） |
+| D14 | 多个页面组件 | 难度/来源/知识域/课程状态标签重复定义 | DONE（G14） |
+| D15 | `PracticePage.vue` / `QuestionsPage.vue` | 题库筛选逻辑重复 | DONE（G15） |
+| D16 | `QuestionView.vue` / `QuestionsPage.vue` | 题目分值查找重复 | DONE（G16） |
 
 ## 5. 规范偏离清单
 
@@ -107,6 +111,9 @@ src/content ──> src/types
 | G11 | 考试生命周期谓词归一并消除首页并行实现（D11） | COMPLETED | 56 单测 + typecheck + docs:build |
 | G12 | 练习统计复用领域实现（D12） | COMPLETED | typecheck + docs:build |
 | G13 | 题量覆盖校验提取到领域模块（D13） | COMPLETED | 58 单测 + content:validate + docs:build |
+| G14 | UI 标签单一来源归一（D14） | COMPLETED | typecheck + docs:build |
+| G15 | 题库筛选逻辑单一来源（D15） | COMPLETED | 77 单测 + typecheck |
+| G16 | 题目分值单一来源（D16） | COMPLETED | typecheck + 77 单测 |
 
 ## 7. 执行记录
 
@@ -133,6 +140,9 @@ src/content ──> src/types
 | `06217fa` | 架构校验覆盖动态导入 | `architecture:check` 通过 + 64 单测通过 |
 | `70de067` | 合并治理分支并解决冲突（U4/U5/U6） | typecheck 0 + 73 单测通过 + build 0 |
 | `5aae7ea` | Pilot 评分、风险标签与时间戳归一（U1/U2/U3） | typecheck 0 + 73 单测通过 + pilot e2e 2 passed |
+| `c5fd0d5` | UI 标签单一来源归一（D14） | typecheck 0 + docs:build 0 |
+| `a4a648d` | 题库筛选逻辑单一来源（D15） | 77 单测通过 + typecheck 0 |
+| `6f0f47e` | 题目分值单一来源（D16） | 77 单测通过 + typecheck 0 |
 
 ## 8. 验收标准映射
 
@@ -150,13 +160,12 @@ src/content ──> src/types
 ### 验证基线（2026-11-28）
 
 ```text
-architecture:check       通过（57 个源文件）
+architecture:check       通过（59 个源文件）
 typecheck                通过
-test                     73 passed（13 个文件）
+test                     77 passed（14 个文件）
 content:validate         通过（326 道已发布题）
-content:check-duplicates 0 对重复
+content:check-duplicates 0 对重复（346 道已发布题）
 docs:build               通过
-playwright (pilot)       2 passed
-playwright test          128 passed（chromium + mobile）
+playwright test          132 passed（chromium + mobile）
 ```
 
