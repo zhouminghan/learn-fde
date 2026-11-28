@@ -70,6 +70,7 @@ import { computed } from 'vue'
 import { Check, Star } from '@lucide/vue'
 import { examBlueprint, domainShortTitle, domainTitle } from '@/content'
 import { difficultyLabel as difficultyLabelOf, sourceLabel } from '@/domain/questions/labels'
+import { questionMaxScore } from '@/domain/exam/exam-scoring'
 import type { Question } from '@/types'
 
 const props = withDefaults(defineProps<{
@@ -94,11 +95,7 @@ const domainLabel = computed(() => domainShortTitle(props.question.domainId))
 
 const fullDomainTitle = computed(() => domainTitle(props.question.domainId))
 
-const questionScore = computed(() =>
-  props.question.type === 'single'
-    ? examBlueprint.questionScores.single
-    : examBlueprint.questionScores.multiple
-)
+const questionScore = computed(() => questionMaxScore(props.question, examBlueprint))
 
 const answerText = computed(() => props.question.answerIds.join('、'))
 

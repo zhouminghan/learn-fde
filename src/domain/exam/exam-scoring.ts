@@ -27,6 +27,10 @@ function scoreFor(
   correct: boolean
 ): number {
   if (!correct) return 0
+  return questionMaxScore(question, blueprint)
+}
+
+export function questionMaxScore(question: Question, blueprint: ExamBlueprint): number {
   return question.type === 'single'
     ? blueprint.questionScores.single
     : blueprint.questionScores.multiple

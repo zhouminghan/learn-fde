@@ -84,6 +84,7 @@ import { BookPlus, Star } from '@lucide/vue'
 import { curriculum, examBlueprint, loadPublishedQuestions, domainShortTitle } from '@/content'
 import { filterQuestions } from '@/domain/questions/filter'
 import { difficultyLabel, sourceLabel } from '@/domain/questions/labels'
+import { questionMaxScore } from '@/domain/exam/exam-scoring'
 import type { Difficulty, Question, QuestionType } from '@/types'
 
 const all = loadPublishedQuestions()
@@ -113,7 +114,7 @@ const paged = computed(() => {
 })
 
 function scoreLabel(q: Question) {
-  const score = q.type === 'single' ? examBlueprint.questionScores.single : examBlueprint.questionScores.multiple
+  const score = questionMaxScore(q, examBlueprint)
   return `${score} 分`
 }
 
